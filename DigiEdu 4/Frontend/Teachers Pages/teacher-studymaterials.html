@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Materials - DigiEdu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3a57e8;
+            --primary-dark: #2a46d4;
+            --secondary-color: #1a202c;
+            --accent-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --light-bg: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --sidebar-width: 260px;
+            --header-height: 70px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+        
+        .logo-container {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            height: var(--header-height);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background-color: var(--primary-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+        
+        .nav-menu {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+        
+        .nav-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        
+        .nav-item:hover {
+            background-color: #f8fafc;
+            color: var(--primary-color);
+        }
+        
+        .nav-item.active {
+            background-color: rgba(58, 87, 232, 0.08);
+            color: var(--primary-color);
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .user-profile {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .user-info h4 {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+        
+        .user-info p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 25px;
+        }
+        
+        .header h1 {
+            color: var(--secondary-color);
+            font-size: 28px;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger-color);
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .current-class {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .current-class:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Study Materials Specific Styles */
+        .welcome-banner {
+            background: linear-gradient(to right, var(--primary-color), #5b6ee8);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .welcome-text h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .welcome-text p {
+            opacity: 0.9;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+        }
+        
+        .stat-info h3 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .stat-info p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .icon-total {
+            background-color: #8b5cf6;
+        }
+        
+        .icon-pdf {
+            background-color: #ef4444;
+        }
+        
+        .icon-video {
+            background-color: #3a57e8;
+        }
+        
+        .icon-recent {
+            background-color: var(--accent-color);
+        }
+        
+        /* Filter and Search Controls */
+        .filter-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .filter-btn:hover {
+            background-color: var(--light-bg);
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .search-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .search-box {
+            flex: 1;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(58, 87, 232, 0.1);
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        
+        /* Materials Grid */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .material-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .material-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .material-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .material-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .material-icon.pdf {
+            background-color: #ef4444;
+        }
+        
+        .material-icon.video {
+            background-color: #3a57e8;
+        }
+        
+        .material-icon.ppt {
+            background-color: #f59e0b;
+        }
+        
+        .material-icon.doc {
+            background-color: #2563eb;
+        }
+        
+        .material-icon.link {
+            background-color: #10b981;
+        }
+        
+        .material-icon.image {
+            background-color: #8b5cf6;
+        }
+        
+        .material-info h3 {
+            font-size: 16px;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+        
+        .material-info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        .material-body {
+            padding: 20px;
+        }
+        
+        .material-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .material-class {
+            background-color: var(--light-bg);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+        
+        .material-description {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .material-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--light-bg);
+        }
+        
+        .material-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn-small {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .action-btn-small:hover {
+            background-color: var(--light-bg);
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .material-downloads {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Upload Section */
+        .upload-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            transition: border-color 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .upload-area.drag-over {
+            border-color: var(--primary-color);
+            background-color: rgba(58, 87, 232, 0.05);
+        }
+        
+        .upload-icon {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .upload-text h3 {
+            font-size: 18px;
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+        }
+        
+        .upload-text p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+        
+        .upload-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .upload-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .upload-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+        
+        .form-control {
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            background-color: white;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(58, 87, 232, 0.1);
+        }
+        
+        select.form-control {
+            padding: 10px 15px;
+        }
+        
+        /* Quick Upload */
+        .quick-upload {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .quick-upload-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 10px;
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .quick-upload-btn:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-3px);
+        }
+        
+        .quick-upload-btn i {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .quick-upload-btn.pdf i {
+            color: #ef4444;
+        }
+        
+        .quick-upload-btn.video i {
+            color: #3a57e8;
+        }
+        
+        .quick-upload-btn.ppt i {
+            color: #f59e0b;
+        }
+        
+        .quick-upload-btn.doc i {
+            color: #2563eb;
+        }
+        
+        .quick-upload-btn span {
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        /* Recent Activity */
+        .recent-activity {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .activity-list {
+            list-style: none;
+        }
+        
+        .activity-item {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        .activity-content h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        
+        .activity-content p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        .activity-time {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 10px;
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+        
+        .action-btn:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-3px);
+        }
+        
+        .action-btn i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .action-btn span {
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        /* Modal */
+        .material-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-header {
+            padding: 25px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--danger-color);
+        }
+        
+        .modal-body {
+            padding: 25px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .materials-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .upload-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-controls {
+                flex-direction: column;
+            }
+            
+            .filter-btn {
+                justify-content: center;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-upload {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .menu-toggle {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 24px;
+                color: var(--text-primary);
+                cursor: pointer;
+            }
+        }
+        
+        /* Overlay for mobile menu */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        .menu-toggle {
+            display: none;
+        }
+        
+        /* File Preview */
+        .file-preview {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .file-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+        
+        .file-info h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .file-info p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .file-remove {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: var(--danger-color);
+            cursor: pointer;
+        }
+        
+        /* Progress Bar */
+        .upload-progress {
+            margin-top: 20px;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: var(--light-bg);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+        
+        /* Card Styles */
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .card-header {
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin: 0;
+        }
+        
+        /* Info Item */
+        .info-item {
+            padding: 10px 0;
+        }
+        
+        .info-item h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        
+        .info-item p {
+            font-size: 15px;
+            color: var(--text-primary);
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-container">
+            <div class="logo">
+                <div class="logo-icon">D</div>
+                <div class="logo-text">DigiEdu</div>
+            </div>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="teacher-dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="teacher-activitymonitor.html" class="nav-item">
+                <i class="fas fa-desktop"></i>
+                <span>Activity Monitor</span>
+            </a>
+            <a href="teacher-announcements.html" class="nav-item">
+                <i class="fas fa-bullhorn"></i>
+                <span>Announcements</span>
+            </a>
+            <a href="teacher-assignments.html" class="nav-item">
+                <i class="fas fa-tasks"></i>
+                <span>Assignments</span>
+            </a>
+            <a href="teacher-liveclasses.html" class="nav-item">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Live Classes</span>
+            </a>
+            <a href="teacher-messages.html" class="nav-item">
+                <i class="fas fa-comments"></i>
+                <span>Messages</span>
+            </a>
+            <a href="teacher-students.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Students</span>
+            </a>
+            <a href="teacher-studymaterials.html" class="nav-item active">
+                <i class="fas fa-book"></i>
+                <span>Study Materials</span>
+            </a>
+        </div>
+        
+        <div class="user-profile">
+            <div class="user-avatar">SR</div>
+            <div class="user-info">
+                <h4>Sarah Rodriguez</h4>
+                <p>Mathematics Teacher</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu Overlay -->
+    <div class="overlay"></div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Study Materials</h1>
+            </div>
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">5</span>
+                </button>
+                <button class="current-class" id="upload-material-btn">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Upload Material</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="welcome-banner">
+            <div class="welcome-text">
+                <h2>Digital Resource Library</h2>
+                <p>Upload, organize, and share educational materials with students</p>
+            </div>
+            <div>
+                <i class="fas fa-book-open" style="font-size: 48px; opacity: 0.8;"></i>
+            </div>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon icon-total">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>124</h3>
+                    <p>Total Materials</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon icon-pdf">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>68</h3>
+                    <p>PDF Documents</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon icon-video">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>42</h3>
+                    <p>Video Lessons</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon icon-recent">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>15</h3>
+                    <p>Added This Month</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="filter-controls">
+            <button class="filter-btn active">All Materials</button>
+            <button class="filter-btn">PDF Documents</button>
+            <button class="filter-btn">Videos</button>
+            <button class="filter-btn">Presentations</button>
+            <button class="filter-btn">Worksheets</button>
+            <button class="filter-btn">Grade 10-A</button>
+            <button class="filter-btn">Grade 11-B</button>
+        </div>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-materials" placeholder="Search materials by title, subject, or keyword...">
+            </div>
+            <button class="current-class" id="organize-btn">
+                <i class="fas fa-folder-plus"></i>
+                <span>Organize</span>
+            </button>
+        </div>
+        
+        <div class="upload-section" id="upload-section">
+            <div class="section-title">
+                <span>Upload New Material</span>
+                <button class="filter-btn" id="toggle-upload" style="font-size: 12px; padding: 5px 10px;">
+                    <i class="fas fa-chevron-up"></i>
+                    <span>Minimize</span>
+                </button>
+            </div>
+            
+            <div class="upload-area" id="upload-area">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <div class="upload-text">
+                    <h3>Drag & Drop Files Here</h3>
+                    <p>Supported formats: PDF, DOC, PPT, MP4, JPG, PNG</p>
+                    <p>Maximum file size: 100MB</p>
+                </div>
+                <button class="upload-btn" id="browse-files-btn">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Browse Files</span>
+                </button>
+                <input type="file" id="file-input" multiple style="display: none;">
+            </div>
+            
+            <div class="file-preview" id="file-preview" style="display: none;">
+                <!-- File preview will appear here -->
+            </div>
+            
+            <div class="upload-form" id="upload-form" style="display: none;">
+                <div class="form-group">
+                    <label for="material-title">Material Title</label>
+                    <input type="text" id="material-title" class="form-control" placeholder="Enter material title">
+                </div>
+                <div class="form-group">
+                    <label for="material-description">Description</label>
+                    <input type="text" id="material-description" class="form-control" placeholder="Brief description of the material">
+                </div>
+                <div class="form-group">
+                    <label for="material-subject">Subject</label>
+                    <select id="material-subject" class="form-control">
+                        <option value="">Select Subject</option>
+                        <option value="mathematics">Mathematics</option>
+                        <option value="calculus">Calculus</option>
+                        <option value="algebra">Algebra</option>
+                        <option value="trigonometry">Trigonometry</option>
+                        <option value="geometry">Geometry</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="material-class">Class</label>
+                    <select id="material-class" class="form-control">
+                        <option value="">Select Class</option>
+                        <option value="10A">Grade 10-A</option>
+                        <option value="11B">Grade 11-B</option>
+                        <option value="9C">Grade 9-C</option>
+                        <option value="12A">Grade 12-A</option>
+                        <option value="all">All Classes</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="upload-progress" id="upload-progress" style="display: none;">
+                <div class="progress-info">
+                    <span>Uploading...</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+            
+            <div class="quick-upload">
+                <button class="quick-upload-btn pdf" id="upload-pdf">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Upload PDF</span>
+                </button>
+                <button class="quick-upload-btn video" id="upload-video">
+                    <i class="fas fa-video"></i>
+                    <span>Upload Video</span>
+                </button>
+                <button class="quick-upload-btn ppt" id="upload-ppt">
+                    <i class="fas fa-file-powerpoint"></i>
+                    <span>Upload PPT</span>
+                </button>
+                <button class="quick-upload-btn doc" id="upload-doc">
+                    <i class="fas fa-file-word"></i>
+                    <span>Upload Document</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="materials-grid" id="materials-grid">
+            <!-- Materials will be loaded here -->
+        </div>
+        
+        <div class="recent-activity">
+            <div class="section-title">
+                <span>Recent Activity</span>
+                <a href="#" class="view-all">View All</a>
+            </div>
+            <ul class="activity-list" id="activity-list">
+                <!-- Activity items will be loaded here -->
+            </ul>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Quick Actions</h3>
+            </div>
+            <div class="quick-actions">
+                <a href="#" class="action-btn" id="create-folder-btn">
+                    <i class="fas fa-folder-plus"></i>
+                    <span>Create Folder</span>
+                </a>
+                <a href="#" class="action-btn" id="organize-materials-btn">
+                    <i class="fas fa-sitemap"></i>
+                    <span>Organize Library</span>
+                </a>
+                <a href="#" class="action-btn" id="share-materials-btn">
+                    <i class="fas fa-share-alt"></i>
+                    <span>Share Materials</span>
+                </a>
+                <a href="#" class="action-btn" id="analytics-btn">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>View Analytics</span>
+                </a>
+                <a href="#" class="action-btn" id="templates-btn">
+                    <i class="fas fa-copy"></i>
+                    <span>Use Templates</span>
+                </a>
+                <a href="#" class="action-btn" id="backup-btn">
+                    <i class="fas fa-database"></i>
+                    <span>Backup Library</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Material Details Modal -->
+    <div class="material-modal" id="material-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Material Details</h3>
+                <button class="close-modal" id="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const overlay = document.querySelector('.overlay');
+            const sidebar = document.querySelector('.sidebar');
+            const uploadMaterialBtn = document.getElementById('upload-material-btn');
+            const notificationBtn = document.querySelector('.notification-btn');
+            const materialsGrid = document.getElementById('materials-grid');
+            const activityList = document.getElementById('activity-list');
+            const searchInput = document.getElementById('search-materials');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const uploadArea = document.getElementById('upload-area');
+            const fileInput = document.getElementById('file-input');
+            const browseFilesBtn = document.getElementById('browse-files-btn');
+            const filePreview = document.getElementById('file-preview');
+            const uploadForm = document.getElementById('upload-form');
+            const uploadProgress = document.getElementById('upload-progress');
+            const progressFill = document.getElementById('progress-fill');
+            const progressPercent = document.getElementById('progress-percent');
+            const toggleUpload = document.getElementById('toggle-upload');
+            const uploadSection = document.getElementById('upload-section');
+            const quickUploadBtns = document.querySelectorAll('.quick-upload-btn');
+            const quickActionBtns = document.querySelectorAll('.action-btn');
+            const materialModal = document.getElementById('material-modal');
+            const closeModal = document.getElementById('close-modal');
+            const modalBody = document.getElementById('modal-body');
+            const organizeBtn = document.getElementById('organize-btn');
+            
+            // Sample materials data
+            const materials = [
+                {
+                    id: 1,
+                    title: "Calculus Integration Techniques",
+                    type: "pdf",
+                    iconClass: "pdf",
+                    subject: "Calculus",
+                    class: "Grade 11-B",
+                    description: "Complete guide to integration methods including substitution, integration by parts, and partial fractions.",
+                    uploadDate: "Nov 5, 2023",
+                    size: "4.2 MB",
+                    downloads: 142,
+                    uploadedBy: "Sarah Rodriguez",
+                    color: "#ef4444"
+                },
+                {
+                    id: 2,
+                    title: "Trigonometry Basics Video Lesson",
+                    type: "video",
+                    iconClass: "video",
+                    subject: "Trigonometry",
+                    class: "Grade 10-A",
+                    description: "45-minute video lesson covering sine, cosine, tangent functions and their applications.",
+                    uploadDate: "Nov 3, 2023",
+                    size: "125 MB",
+                    downloads: 98,
+                    uploadedBy: "Sarah Rodriguez",
+                    color: "#3a57e8"
+                },
+                {
+                    id: 3,
+                    title: "Quadratic Equations Presentation",
+                    type: "ppt",
+                    iconClass: "ppt",
+                    subject: "Algebra",
+                    class: "Grade 9-C",
+                    description: "Interactive presentation with examples and practice problems for quadratic equations.",
+                    uploadDate: "Nov 1, 2023",
+                    size: "8.7 MB",
+                    downloads: 76,
+                    uploadedBy: "Sarah Rodriguez",
+                    color: "#f59e0b"
+                },
+                {
+                    id: 4,
+                    title: "Advanced Mathematics Worksheet",
+                    type: "doc",
+                    iconClass: "doc",
+                    subject: "Mathematics",
+                    class: "Grade 12-A",
+                    description: "Practice worksheet with advanced problems covering limits, derivatives, and integrals.",
+                    uploadDate: "Oct 28, 2023",
+                    size: "2.1 MB",
+                    downloads: 64,
+                    uploadedBy: "Sarah Rodriguez",
+                    color: "#2563eb"
+                },
+                {
+                    id: 5,
+                    title: "Khan Academy Algebra Resources",
+                    type: "link",
+                    iconClass: "link",
+                    subject: "Algebra",
+                    class: "All Classes",
+                    description: "Collection of useful online resources and practice materials from Khan Academy.",
+                    uploadDate: "Oct 25, 2023",
+                    size: "N/A",
+                    downloads: 203,
+                    uploadedBy: "Sarah Rodriguez",
+                    color: "#10b981"
+                },
+                {
+                    id: 6,
+                    title: "Geometry Shapes Reference",
+                    type: "image",
+                    iconClass: "image",
+                    subject: "Geometry",
+                    class: "Grade 10-A",
+                    description: "Visual reference chart showing geometric shapes, formulas, and properties.",
+                    uploadDate: "Oct 20, 2023",
+                    size: "3.5 MB",
+                    downloads: 89,
+                    uploadedBy: "Sarah Rodriguez",
+                    color: "#8b5cf6"
+                },
+                {
+                    id: 7,
+                    title: "Calculus Practice Problems Set",
+                    type: "pdf",
+                    iconClass: "pdf",
+                    subject: "Calculus",
+                    class: "Grade 11-B",
+                    description: "Set of 50 practice problems with solutions for calculus students.",
+                    uploadDate: "Oct 18, 2023",
+                    size: "5.8 MB",
+                    downloads: 112,
+                    uploadedBy: "Sarah Rodriguez",
+                    color: "#ef4444"
+                },
+                {
+                    id: 8,
+                    title: "Math Exam Preparation Guide",
+                    type: "pdf",
+                    iconClass: "pdf",
+                    subject: "Mathematics",
+                    class: "All Classes",
+                    description: "Comprehensive guide to preparing for mathematics exams with study tips and strategies.",
+                    uploadDate: "Oct 15, 2023",
+                    size: "6.3 MB",
+                    downloads: 178,
+                    uploadedBy: "Sarah Rodriguez",
+                    color: "#ef4444"
+                }
+            ];
+            
+            // Sample activity data
+            const activities = [
+                {
+                    id: 1,
+                    type: "upload",
+                    icon: "fa-cloud-upload-alt",
+                    color: "#3a57e8",
+                    title: "New material uploaded",
+                    description: "Calculus Integration Techniques.pdf",
+                    time: "2 hours ago"
+                },
+                {
+                    id: 2,
+                    type: "download",
+                    icon: "fa-download",
+                    color: "#10b981",
+                    title: "High download activity",
+                    description: "142 downloads for Calculus Practice Problems",
+                    time: "5 hours ago"
+                },
+                {
+                    id: 3,
+                    type: "share",
+                    icon: "fa-share-alt",
+                    color: "#8b5cf6",
+                    title: "Materials shared with class",
+                    description: "Grade 10-A received new trigonometry resources",
+                    time: "1 day ago"
+                },
+                {
+                    id: 4,
+                    type: "comment",
+                    icon: "fa-comment",
+                    color: "#f59e0b",
+                    title: "Student feedback received",
+                    description: "Alex Johnson commented on Algebra worksheet",
+                    time: "2 days ago"
+                }
+            ];
+            
+            // Mobile menu toggle
+            menuToggle.addEventListener('click', function() {
+                sidebar.classList.add('active');
+                overlay.classList.add('active');
+            });
+            
+            // Close sidebar when clicking overlay
+            overlay.addEventListener('click', function() {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+            
+            // Load materials grid
+            function loadMaterialsGrid(filter = 'all') {
+                materialsGrid.innerHTML = '';
+                
+                let filteredMaterials = materials;
+                
+                if (filter !== 'all') {
+                    filteredMaterials = materials.filter(material => {
+                        if (filter === 'PDF Documents') return material.type === 'pdf';
+                        if (filter === 'Videos') return material.type === 'video';
+                        if (filter === 'Presentations') return material.type === 'ppt';
+                        if (filter === 'Worksheets') return material.type === 'doc';
+                        if (filter === 'Grade 10-A') return material.class.includes('10-A') || material.class === 'All Classes';
+                        if (filter === 'Grade 11-B') return material.class.includes('11-B') || material.class === 'All Classes';
+                        return true;
+                    });
+                }
+                
+                filteredMaterials.forEach(material => {
+                    const materialCard = document.createElement('div');
+                    materialCard.className = 'material-card';
+                    
+                    let fileTypeText = '';
+                    switch(material.type) {
+                        case 'pdf': fileTypeText = 'PDF Document'; break;
+                        case 'video': fileTypeText = 'Video Lesson'; break;
+                        case 'ppt': fileTypeText = 'Presentation'; break;
+                        case 'doc': fileTypeText = 'Document'; break;
+                        case 'link': fileTypeText = 'Resource Link'; break;
+                        case 'image': fileTypeText = 'Image'; break;
+                    }
+                    
+                    materialCard.innerHTML = `
+                        <div class="material-header">
+                            <div class="material-icon ${material.iconClass}" style="background-color: ${material.color}">
+                                <i class="fas fa-${material.type === 'link' ? 'link' : material.type === 'image' ? 'image' : `file-${material.type}`}"></i>
+                            </div>
+                            <div class="material-info">
+                                <h3>${material.title}</h3>
+                                <p>${fileTypeText} • ${material.subject}</p>
+                            </div>
+                        </div>
+                        <div class="material-body">
+                            <div class="material-meta">
+                                <span class="material-class">${material.class}</span>
+                                <span>${material.size}</span>
+                            </div>
+                            <div class="material-description">
+                                ${material.description}
+                            </div>
+                        </div>
+                        <div class="material-footer">
+                            <div class="material-downloads">
+                                <i class="fas fa-download"></i>
+                                <span>${material.downloads} downloads</span>
+                            </div>
+                            <div class="material-actions">
+                                <button class="action-btn-small preview-btn" data-id="${material.id}">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="action-btn-small download-btn" data-id="${material.id}">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="action-btn-small share-btn" data-id="${material.id}">
+                                    <i class="fas fa-share-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    materialsGrid.appendChild(materialCard);
+                });
+                
+                // Add event listeners to action buttons
+                document.querySelectorAll('.preview-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const materialId = parseInt(this.getAttribute('data-id'));
+                        openMaterialModal(materialId);
+                    });
+                });
+                
+                document.querySelectorAll('.download-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const materialId = parseInt(this.getAttribute('data-id'));
+                        const material = materials.find(m => m.id === materialId);
+                        simulateDownload(material);
+                    });
+                });
+                
+                document.querySelectorAll('.share-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const materialId = parseInt(this.getAttribute('data-id'));
+                        const material = materials.find(m => m.id === materialId);
+                        alert(`Sharing ${material.title}...\nIn a real app, this would open sharing options.`);
+                    });
+                });
+            }
+            
+            // Load activity list
+            function loadActivityList() {
+                activityList.innerHTML = '';
+                
+                activities.forEach(activity => {
+                    const activityItem = document.createElement('li');
+                    activityItem.className = 'activity-item';
+                    
+                    activityItem.innerHTML = `
+                        <div class="activity-icon" style="background-color: ${activity.color}">
+                            <i class="fas ${activity.icon}"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>${activity.title}</h4>
+                            <p>${activity.description}</p>
+                        </div>
+                        <div class="activity-time">${activity.time}</div>
+                    `;
+                    
+                    activityList.appendChild(activityItem);
+                });
+            }
+            
+            // Open material modal
+            function openMaterialModal(materialId) {
+                const material = materials.find(m => m.id === materialId);
+                
+                let fileTypeText = '';
+                switch(material.type) {
+                    case 'pdf': fileTypeText = 'PDF Document'; break;
+                    case 'video': fileTypeText = 'Video Lesson'; break;
+                    case 'ppt': fileTypeText = 'Presentation'; break;
+                    case 'doc': fileTypeText = 'Document'; break;
+                    case 'link': fileTypeText = 'Resource Link'; break;
+                    case 'image': fileTypeText = 'Image'; break;
+                }
+                
+                modalBody.innerHTML = `
+                    <div class="material-header" style="border: none; padding: 0 0 20px 0;">
+                        <div class="material-icon ${material.iconClass}" style="background-color: ${material.color}; width: 60px; height: 60px; font-size: 28px;">
+                            <i class="fas fa-${material.type === 'link' ? 'link' : material.type === 'image' ? 'image' : `file-${material.type}`}"></i>
+                        </div>
+                        <div class="material-info">
+                            <h3 style="font-size: 22px;">${material.title}</h3>
+                            <p>${fileTypeText} • ${material.subject} • ${material.class}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description</label>
+                        <p style="padding: 12px 15px; background-color: var(--light-bg); border-radius: 8px; margin-top: 5px;">
+                            ${material.description}
+                        </p>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 25px 0;">
+                        <div class="info-item">
+                            <h4>Upload Date</h4>
+                            <p>${material.uploadDate}</p>
+                        </div>
+                        <div class="info-item">
+                            <h4>File Size</h4>
+                            <p>${material.size}</p>
+                        </div>
+                        <div class="info-item">
+                            <h4>Downloads</h4>
+                            <p>${material.downloads}</p>
+                        </div>
+                        <div class="info-item">
+                            <h4>Uploaded By</h4>
+                            <p>${material.uploadedBy}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="upload-progress" style="margin: 25px 0;">
+                        <div class="progress-info">
+                            <span>Student Access</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 92%; background-color: var(--accent-color);"></div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 15px; margin-top: 30px;">
+                        <button class="current-class" style="flex: 1;" id="modal-download-btn">
+                            <i class="fas fa-download"></i>
+                            <span>Download</span>
+                        </button>
+                        <button class="current-class" style="flex: 1; background-color: var(--accent-color);" id="modal-share-btn">
+                            <i class="fas fa-share-alt"></i>
+                            <span>Share</span>
+                        </button>
+                        <button class="current-class" style="flex: 1; background-color: var(--warning-color);" id="modal-edit-btn">
+                            <i class="fas fa-edit"></i>
+                            <span>Edit</span>
+                        </button>
+                    </div>
+                `;
+                
+                // Add event listeners to modal buttons
+                document.getElementById('modal-download-btn').addEventListener('click', function() {
+                    simulateDownload(material);
+                });
+                
+                document.getElementById('modal-share-btn').addEventListener('click', function() {
+                    alert(`Sharing ${material.title} with students...\nIn a real app, this would open sharing options.`);
+                });
+                
+                document.getElementById('modal-edit-btn').addEventListener('click', function() {
+                    alert(`Editing ${material.title}...\nIn a real app, this would open an edit form.`);
+                });
+                
+                // Show modal
+                materialModal.style.display = 'flex';
+            }
+            
+            // Simulate file download
+            function simulateDownload(material) {
+                alert(`Downloading ${material.title}...\nIn a real app, this would start the file download.`);
+                
+                // Update download count
+                material.downloads++;
+                loadMaterialsGrid();
+                
+                // Add download activity
+                activities.unshift({
+                    id: activities.length + 1,
+                    type: "download",
+                    icon: "fa-download",
+                    color: "#10b981",
+                    title: "Material downloaded",
+                    description: material.title,
+                    time: "Just now"
+                });
+                
+                loadActivityList();
+            }
+            
+            // Close modal
+            closeModal.addEventListener('click', function() {
+                materialModal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            materialModal.addEventListener('click', function(e) {
+                if (e.target === materialModal) {
+                    materialModal.style.display = 'none';
+                }
+            });
+            
+            // Upload Material button
+            uploadMaterialBtn.addEventListener('click', function() {
+                uploadSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Filter buttons
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filterType = this.textContent;
+                    loadMaterialsGrid(filterType);
+                });
+            });
+            
+            // Search materials
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const materialCards = document.querySelectorAll('.material-card');
+                
+                materialCards.forEach(card => {
+                    const text = card.textContent.toLowerCase();
+                    card.style.display = text.includes(searchTerm) ? '' : 'none';
+                });
+            });
+            
+            // File upload functionality
+            browseFilesBtn.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', function() {
+                handleFiles(this.files);
+            });
+            
+            // Drag and drop functionality
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('drag-over');
+            });
+            
+            uploadArea.addEventListener('dragleave', function() {
+                this.classList.remove('drag-over');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('drag-over');
+                
+                if (e.dataTransfer.files.length) {
+                    handleFiles(e.dataTransfer.files);
+                }
+            });
+            
+            function handleFiles(files) {
+                filePreview.innerHTML = '';
+                filePreview.style.display = 'flex';
+                
+                for (let file of files) {
+                    const fileType = file.name.split('.').pop().toLowerCase();
+                    let iconClass = 'file';
+                    let color = '#64748b';
+                    
+                    if (['pdf'].includes(fileType)) {
+                        iconClass = 'file-pdf';
+                        color = '#ef4444';
+                    } else if (['mp4', 'avi', 'mov', 'wmv'].includes(fileType)) {
+                        iconClass = 'file-video';
+                        color = '#3a57e8';
+                    } else if (['ppt', 'pptx'].includes(fileType)) {
+                        iconClass = 'file-powerpoint';
+                        color = '#f59e0b';
+                    } else if (['doc', 'docx'].includes(fileType)) {
+                        iconClass = 'file-word';
+                        color = '#2563eb';
+                    } else if (['jpg', 'jpeg', 'png', 'gif'].includes(fileType)) {
+                        iconClass = 'file-image';
+                        color = '#8b5cf6';
+                    }
+                    
+                    const fileDiv = document.createElement('div');
+                    fileDiv.className = 'file-preview';
+                    fileDiv.innerHTML = `
+                        <div class="file-icon" style="background-color: ${color}">
+                            <i class="fas fa-${iconClass}"></i>
+                        </div>
+                        <div class="file-info">
+                            <h4>${file.name}</h4>
+                            <p>${(file.size / (1024 * 1024)).toFixed(2)} MB</p>
+                        </div>
+                        <button class="file-remove">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    
+                    filePreview.appendChild(fileDiv);
+                }
+                
+                uploadForm.style.display = 'grid';
+                
+                // Add remove file functionality
+                document.querySelectorAll('.file-remove').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        this.parentElement.remove();
+                        
+                        // Hide form if no files remaining
+                        if (filePreview.children.length === 0) {
+                            filePreview.style.display = 'none';
+                            uploadForm.style.display = 'none';
+                        }
+                    });
+                });
+            }
+            
+            // Toggle upload section
+            let isUploadExpanded = true;
+            toggleUpload.addEventListener('click', function() {
+                isUploadExpanded = !isUploadExpanded;
+                
+                if (isUploadExpanded) {
+                    uploadForm.style.display = 'grid';
+                    filePreview.style.display = filePreview.children.length > 0 ? 'flex' : 'none';
+                    this.innerHTML = '<i class="fas fa-chevron-up"></i><span>Minimize</span>';
+                } else {
+                    uploadForm.style.display = 'none';
+                    filePreview.style.display = 'none';
+                    this.innerHTML = '<i class="fas fa-chevron-down"></i><span>Expand</span>';
+                }
+            });
+            
+            // Quick upload buttons
+            quickUploadBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const fileType = this.classList.contains('pdf') ? 'pdf' :
+                                   this.classList.contains('video') ? 'video' :
+                                   this.classList.contains('ppt') ? 'ppt' : 'doc';
+                    
+                    fileInput.accept = fileType === 'pdf' ? '.pdf' :
+                                     fileType === 'video' ? 'video/*' :
+                                     fileType === 'ppt' ? '.ppt,.pptx' : '.doc,.docx';
+                    
+                    fileInput.click();
+                });
+            });
+            
+            // Organize button
+            organizeBtn.addEventListener('click', function() {
+                alert('Opening organization tools...\nIn a real app, this would open folder management tools.');
+            });
+            
+            // Quick action buttons
+            quickActionBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const action = this.id;
+                    
+                    const actions = {
+                        'create-folder-btn': 'Create a new folder',
+                        'organize-materials-btn': 'Organize materials library',
+                        'share-materials-btn': 'Share materials with students',
+                        'analytics-btn': 'View material usage analytics',
+                        'templates-btn': 'Use material templates',
+                        'backup-btn': 'Backup material library'
+                    };
+                    
+                    if (actions[action]) {
+                        alert(`Opening ${actions[action]}...\nIn a real app, this would launch the feature.`);
+                    }
+                });
+            });
+            
+            // Notification button
+            notificationBtn.addEventListener('click', function() {
+                alert('You have 5 new notifications:\n1. 3 new material downloads\n2. 1 student question about materials\n3. 1 new comment on video lesson');
+            });
+            
+            // Initialize
+            loadMaterialsGrid();
+            loadActivityList();
+        });
+    </script>
+</body>
+</html>

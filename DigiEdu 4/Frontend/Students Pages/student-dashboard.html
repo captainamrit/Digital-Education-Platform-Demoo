@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Digital Campus</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4CAF50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --gray: #6c757d;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 3px 0 10px rgba(0,0,0,0.1);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo h2 {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .student-info {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .student-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: white;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: bold;
+            border: 3px solid var(--accent);
+        }
+
+        .student-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .student-id {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .nav-menu {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-left-color: var(--accent);
+        }
+
+        .nav-item.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border-left-color: white;
+        }
+
+        .nav-item i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .logout {
+            margin-top: auto;
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: var(--dark);
+            font-size: 2rem;
+        }
+
+        .date-time {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .attendance-icon { background: var(--success); }
+        .class-icon { background: var(--primary); }
+        .assignment-icon { background: var(--warning); }
+        .exam-icon { background: var(--danger); }
+
+        .card-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .card-subtitle {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Upcoming Classes */
+        .upcoming-classes {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .class-list {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding-bottom: 10px;
+        }
+
+        .class-item {
+            min-width: 250px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .class-time {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .class-subject {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .class-teacher {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .action-btn {
+            background: white;
+            border: none;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .action-btn i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .action-btn:hover i {
+            color: white;
+        }
+
+        .action-btn span {
+            display: block;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Notification Badge */
+        .notification-badge {
+            position: relative;
+            margin-left: 10px;
+        }
+
+        .badge {
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 200px;
+            }
+            .main-content {
+                margin-left: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 60px;
+                overflow: hidden;
+            }
+            .main-content {
+                margin-left: 60px;
+            }
+            .nav-item span, .logo h2, .student-info, .logout-btn span {
+                display: none;
+            }
+            .nav-item {
+                justify-content: center;
+                padding: 15px;
+            }
+            .nav-item i {
+                margin-right: 0;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>Digital<span>Campus</span></h2>
+            </div>
+            
+            <div class="student-info">
+                <div class="student-avatar">JS</div>
+                <div class="student-name">John Smith</div>
+                <div class="student-id">STU2024001</div>
+            </div>
+
+            <div class="nav-menu">
+                <a href="student-dashboard.html" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="student-attendance.html" class="nav-item">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </a>
+                <a href="student-timetable.html" class="nav-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Timetable</span>
+                </a>
+                <a href="student-liveclasses.html" class="nav-item">
+                    <i class="fas fa-video"></i>
+                    <span>Live Classes</span>
+                </a>
+                <a href="student-assignment.html" class="nav-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                    <div class="notification-badge">
+                        <div class="badge">3</div>
+                    </div>
+                </a>
+                <a href="student-examandresult.html" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Exams & Results</span>
+                </a>
+                <a href="student-studymaterials.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>Study Materials</span>
+                </a>
+                <a href="student-announcement.html" class="nav-item">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="student-chat.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Chat with Teachers</span>
+                </a>
+                <a href="student-activity.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>My Activity</span>
+                </a>
+                <a href="student-profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>My Profile</span>
+                </a>
+            </div>
+
+            <div class="logout">
+                <button class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Student Dashboard</h1>
+                <div class="date-time">
+                    <i class="fas fa-calendar"></i>
+                    <span id="current-date">Monday, October 23, 2023</span>
+                    <span> | </span>
+                    <i class="fas fa-clock"></i>
+                    <span id="current-time">10:30 AM</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Cards -->
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Attendance</div>
+                        <div class="card-icon attendance-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">94%</div>
+                    <div class="card-subtitle">This month's attendance</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Live Classes Today</div>
+                        <div class="card-icon class-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">3</div>
+                    <div class="card-subtitle">Next class at 11:00 AM</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Pending Assignments</div>
+                        <div class="card-icon assignment-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">3</div>
+                    <div class="card-subtitle">2 due this week</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Upcoming Exams</div>
+                        <div class="card-icon exam-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">2</div>
+                    <div class="card-subtitle">Next: Math on Oct 30</div>
+                </div>
+            </div>
+
+            <!-- Upcoming Classes -->
+            <div class="upcoming-classes">
+                <div class="section-title">
+                    <span>Upcoming Classes</span>
+                    <a href="student-timetable.html" style="font-size: 0.9rem; color: var(--primary); text-decoration: none;">View Full Timetable →</a>
+                </div>
+                <div class="class-list">
+                    <div class="class-item">
+                        <div class="class-time">11:00 AM - 12:00 PM</div>
+                        <div class="class-subject">Mathematics</div>
+                        <div class="class-teacher">Prof. David Wilson</div>
+                    </div>
+                    <div class="class-item">
+                        <div class="class-time">01:00 PM - 02:00 PM</div>
+                        <div class="class-subject">Physics</div>
+                        <div class="class-teacher">Dr. Sarah Johnson</div>
+                    </div>
+                    <div class="class-item">
+                        <div class="class-time">03:00 PM - 04:00 PM</div>
+                        <div class="class-subject">Computer Science</div>
+                        <div class="class-teacher">Mr. Robert Chen</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="section-title">Quick Actions</div>
+            <div class="quick-actions">
+                <button class="action-btn" onclick="location.href='student-liveclasses.html'">
+                    <i class="fas fa-video"></i>
+                    <span>Join Live Class</span>
+                </button>
+                <button class="action-btn" onclick="location.href='student-assignment.html'">
+                    <i class="fas fa-upload"></i>
+                    <span>Submit Assignment</span>
+                </button>
+                <button class="action-btn" onclick="location.href='student-studymaterials.html'">
+                    <i class="fas fa-download"></i>
+                    <span>Download Notes</span>
+                </button>
+                <button class="action-btn" onclick="location.href='student-chat.html'">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Ask Teacher</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update date and time
+        function updateDateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').textContent = now.toLocaleDateString('en-US', options);
+            document.getElementById('current-time').textContent = now.toLocaleTimeString('en-US', {hour: '2-digit', minute:'2-digit'});
+        }
+        
+        updateDateTime();
+        setInterval(updateDateTime, 60000);
+        
+        // Logout functionality
+        document.querySelector('.logout-btn').addEventListener('click', function() {
+            if(confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('edusmartUser');
+                sessionStorage.removeItem('edusmartUser');
+                window.location.href = '../index1.html';
+            }
+        });
+        
+        // Sidebar navigation active state
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

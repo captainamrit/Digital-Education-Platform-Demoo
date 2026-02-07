@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Monitor - DigiEdu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3a57e8;
+            --primary-dark: #2a46d4;
+            --secondary-color: #1a202c;
+            --accent-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --light-bg: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --sidebar-width: 260px;
+            --header-height: 70px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+        
+        .logo-container {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            height: var(--header-height);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background-color: var(--primary-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+        
+        .nav-menu {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+        
+        .nav-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        
+        .nav-item:hover {
+            background-color: #f8fafc;
+            color: var(--primary-color);
+        }
+        
+        .nav-item.active {
+            background-color: rgba(58, 87, 232, 0.08);
+            color: var(--primary-color);
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .user-profile {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .user-info h4 {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+        
+        .user-info p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 25px;
+        }
+        
+        .header h1 {
+            color: var(--secondary-color);
+            font-size: 28px;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger-color);
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .current-class {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .current-class:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Activity Monitor Specific Styles */
+        .welcome-banner {
+            background: linear-gradient(to right, var(--primary-color), #5b6ee8);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .welcome-text h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .welcome-text p {
+            opacity: 0.9;
+        }
+        
+        .monitor-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .view-all {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .monitor-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .monitor-btn {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .monitor-btn:hover {
+            background-color: var(--light-bg);
+        }
+        
+        .monitor-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .student-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .student-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .student-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .student-info h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+        
+        .student-info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        .activity-status {
+            margin-left: auto;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-focus {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        
+        .status-distracted {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .status-neutral {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+        
+        .website-list {
+            list-style: none;
+        }
+        
+        .website-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .website-item:last-child {
+            border-bottom: none;
+        }
+        
+        .website-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            background-color: var(--light-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: var(--primary-color);
+        }
+        
+        .website-info h4 {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+        
+        .website-info p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .website-time {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .blocked {
+            color: var(--danger-color);
+        }
+        
+        .allowed {
+            color: var(--accent-color);
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 10px;
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+        
+        .action-btn:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-3px);
+        }
+        
+        .action-btn i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .action-btn span {
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .monitor-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .monitor-controls {
+                flex-direction: column;
+            }
+            
+            .monitor-btn {
+                justify-content: center;
+            }
+            
+            .menu-toggle {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 24px;
+                color: var(--text-primary);
+                cursor: pointer;
+            }
+        }
+        
+        /* Overlay for mobile menu */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        .menu-toggle {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-container">
+            <div class="logo">
+                <div class="logo-icon">D</div>
+                <div class="logo-text">DigiEdu</div>
+            </div>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="teacher-dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="teacher-activitymonitor.html" class="nav-item active">
+                <i class="fas fa-desktop"></i>
+                <span>Activity Monitor</span>
+            </a>
+            <a href="teacher-announcements.html" class="nav-item">
+                <i class="fas fa-bullhorn"></i>
+                <span>Announcements</span>
+            </a>
+            <a href="teacher-assignments.html" class="nav-item">
+                <i class="fas fa-tasks"></i>
+                <span>Assignments</span>
+            </a>
+            <a href="teacher-liveclasses.html" class="nav-item">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Live Classes</span>
+            </a>
+            <a href="teacher-messages.html" class="nav-item">
+                <i class="fas fa-comments"></i>
+                <span>Messages</span>
+            </a>
+            <a href="teacher-students.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Students</span>
+            </a>
+            <a href="teacher-studymaterials.html" class="nav-item">
+                <i class="fas fa-book"></i>
+                <span>Study Materials</span>
+            </a>
+        </div>
+        
+        <div class="user-profile">
+            <div class="user-avatar">SR</div>
+            <div class="user-info">
+                <h4>Sarah Rodriguez</h4>
+                <p>Mathematics Teacher</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu Overlay -->
+    <div class="overlay"></div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Student Activity Monitor</h1>
+            </div>
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">2</span>
+                </button>
+                <button class="current-class">
+                    <i class="fas fa-video"></i>
+                    <span>Start Live Class</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="welcome-banner">
+            <div class="welcome-text">
+                <h2>Real-time Student Monitoring</h2>
+                <p>Track student activities, block distractions, and ensure focus</p>
+            </div>
+            <div>
+                <i class="fas fa-desktop" style="font-size: 48px; opacity: 0.8;"></i>
+            </div>
+        </div>
+        
+        <div class="monitor-controls">
+            <button class="monitor-btn active">
+                <i class="fas fa-users"></i>
+                <span>Current Class (Grade 10-A)</span>
+            </button>
+            <button class="monitor-btn">
+                <i class="fas fa-history"></i>
+                <span>Activity History</span>
+            </button>
+            <button class="monitor-btn">
+                <i class="fas fa-shield-alt"></i>
+                <span>Blocked Sites</span>
+            </button>
+        </div>
+        
+        <div class="monitor-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Active Students (32/35)</h3>
+                    <span class="view-all">Last updated: Just now</span>
+                </div>
+                <div class="student-list">
+                    <div class="student-item">
+                        <div class="student-avatar">AJ</div>
+                        <div class="student-info">
+                            <h4>Alex Johnson</h4>
+                            <p>Working on: Calculus Assignment</p>
+                        </div>
+                        <span class="activity-status status-focus">Focused</span>
+                    </div>
+                    <div class="student-item">
+                        <div class="student-avatar">MS</div>
+                        <div class="student-info">
+                            <h4>Maria Smith</h4>
+                            <p>Watching: Lesson Video</p>
+                        </div>
+                        <span class="activity-status status-focus">Focused</span>
+                    </div>
+                    <div class="student-item">
+                        <div class="student-avatar">RJ</div>
+                        <div class="student-info">
+                            <h4>Robert Johnson</h4>
+                            <p>Browsing: Social Media</p>
+                        </div>
+                        <span class="activity-status status-distracted">Distracted</span>
+                    </div>
+                    <div class="student-item">
+                        <div class="student-avatar">EW</div>
+                        <div class="student-info">
+                            <h4>Emma Wilson</h4>
+                            <p>Idle: No activity detected</p>
+                        </div>
+                        <span class="activity-status status-neutral">Idle</span>
+                    </div>
+                    <div class="student-item">
+                        <div class="student-avatar">DL</div>
+                        <div class="student-info">
+                            <h4>David Lee</h4>
+                            <p>Taking: Online Quiz</p>
+                        </div>
+                        <span class="activity-status status-focus">Focused</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Recent Website Activity</h3>
+                </div>
+                <ul class="website-list">
+                    <li class="website-item">
+                        <div class="website-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="website-info">
+                            <h4>YouTube - Educational</h4>
+                            <p>Alex Johnson • 5 min ago</p>
+                        </div>
+                        <span class="website-time allowed">Allowed</span>
+                    </li>
+                    <li class="website-item">
+                        <div class="website-icon">
+                            <i class="fab fa-facebook"></i>
+                        </div>
+                        <div class="website-info">
+                            <h4>Facebook</h4>
+                            <p>Robert Johnson • 8 min ago</p>
+                        </div>
+                        <span class="website-time blocked">Blocked</span>
+                    </li>
+                    <li class="website-item">
+                        <div class="website-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="website-info">
+                            <h4>Study Material</h4>
+                            <p>Maria Smith • 12 min ago</p>
+                        </div>
+                        <span class="website-time allowed">Allowed</span>
+                    </li>
+                    <li class="website-item">
+                        <div class="website-icon">
+                            <i class="fab fa-twitter"></i>
+                        </div>
+                        <div class="website-info">
+                            <h4>Twitter</h4>
+                            <p>Robert Johnson • 15 min ago</p>
+                        </div>
+                        <span class="website-time blocked">Blocked</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Activity Controls</h3>
+            </div>
+            <div class="quick-actions">
+                <a href="#" class="action-btn">
+                    <i class="fas fa-ban"></i>
+                    <span>Block Website</span>
+                </a>
+                <a href="#" class="action-btn">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Allow Website</span>
+                </a>
+                <a href="#" class="action-btn">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Send Warning</span>
+                </a>
+                <a href="#" class="action-btn">
+                    <i class="fas fa-lock"></i>
+                    <span>Lock Screens</span>
+                </a>
+                <a href="#" class="action-btn">
+                    <i class="fas fa-chart-line"></i>
+                    <span>View Reports</span>
+                </a>
+                <a href="#" class="action-btn">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const overlay = document.querySelector('.overlay');
+            const sidebar = document.querySelector('.sidebar');
+            const monitorBtns = document.querySelectorAll('.monitor-btn');
+            
+            // Mobile menu toggle
+            menuToggle.addEventListener('click', function() {
+                sidebar.classList.add('active');
+                overlay.classList.add('active');
+            });
+            
+            // Close sidebar when clicking overlay
+            overlay.addEventListener('click', function() {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+            
+            // Monitor buttons active state
+            monitorBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    monitorBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Start Live Class button functionality
+            const startClassBtn = document.querySelector('.current-class');
+            startClassBtn.addEventListener('click', function() {
+                window.location.href = 'teacher-liveclasses.html';
+            });
+            
+            // Notification button
+            const notificationBtn = document.querySelector('.notification-btn');
+            notificationBtn.addEventListener('click', function() {
+                alert('You have 2 new notifications:\n1. Student Robert Johnson accessed blocked site\n2. Weekly activity report ready');
+            });
+            
+            // Simulate real-time updates
+            setInterval(() => {
+                const statuses = document.querySelectorAll('.activity-status');
+                if (statuses.length > 0) {
+                    // Randomly update one student's status
+                    const randomIndex = Math.floor(Math.random() * statuses.length);
+                    const status = statuses[randomIndex];
+                    const statusesList = ['status-focus', 'status-distracted', 'status-neutral'];
+                    const statusTexts = ['Focused', 'Distracted', 'Idle'];
+                    const randomStatus = Math.floor(Math.random() * 3);
+                    
+                    status.className = 'activity-status ' + statusesList[randomStatus];
+                    status.textContent = statusTexts[randomStatus];
+                }
+            }, 10000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Tracking - DigiEdu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary-color: #1a202c;
+            --accent-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --light-bg: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --sidebar-width: 260px;
+            --header-height: 70px;
+            --parents-color: #4361ee;
+            --parents-light: #e0e7ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+        
+        .logo-container {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            height: var(--header-height);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background-color: var(--parents-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+        
+        .nav-menu {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+        
+        .nav-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        
+        .nav-item:hover {
+            background-color: var(--parents-light);
+            color: var(--parents-color);
+        }
+        
+        .nav-item.active {
+            background-color: var(--parents-light);
+            color: var(--parents-color);
+            border-left: 3px solid var(--parents-color);
+        }
+        
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .user-profile {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--parents-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .user-info h4 {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+        
+        .user-info p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 25px;
+        }
+        
+        .header h1 {
+            color: var(--secondary-color);
+            font-size: 28px;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger-color);
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .action-btn {
+            background-color: var(--parents-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .action-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Progress Page Specific Styles */
+        .welcome-banner {
+            background: linear-gradient(to right, var(--parents-color), #5b6ee8);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .welcome-text h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .welcome-text p {
+            opacity: 0.9;
+        }
+        
+        .child-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+        
+        .child-selector select {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            outline: none;
+        }
+        
+        .child-selector option {
+            color: var(--text-primary);
+        }
+        
+        /* Time Period Selector */
+        .period-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .period-btn {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .period-btn:hover {
+            background-color: var(--light-bg);
+        }
+        
+        .period-btn.active {
+            background-color: var(--parents-color);
+            color: white;
+            border-color: var(--parents-color);
+        }
+        
+        /* Overall Progress Card */
+        .overall-progress {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .overall-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .overall-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .overall-grade {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--parents-color);
+        }
+        
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .progress-card {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--light-bg);
+            border-radius: 10px;
+        }
+        
+        .progress-card h3 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .progress-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .grade-a { color: #10b981; }
+        .grade-b { color: #3a57e8; }
+        .grade-c { color: #f59e0b; }
+        .grade-d { color: #ef4444; }
+        
+        /* Subject Progress */
+        .subject-progress {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .subject-grade {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .progress-chart {
+            margin: 20px 0;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background-color: var(--light-bg);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.5s ease-in-out;
+        }
+        
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        /* Assignment List */
+        .assignment-list {
+            list-style: none;
+        }
+        
+        .assignment-item {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .assignment-item:last-child {
+            border-bottom: none;
+        }
+        
+        .assignment-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+        
+        .assignment-info h4 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+        
+        .assignment-info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        .assignment-grade {
+            margin-left: auto;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .grade-excellent {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        
+        .grade-good {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+        
+        .grade-average {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .grade-poor {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        
+        /* Performance Trend */
+        .trend-chart {
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            padding: 20px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .chart-placeholder {
+            text-align: center;
+            color: var(--text-secondary);
+        }
+        
+        .chart-placeholder i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--parents-color);
+        }
+        
+        /* Teacher Comments */
+        .comments-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .comment-item {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .comment-teacher {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .comment-date {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .comment-text {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-primary);
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .quick-action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 10px;
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+        
+        .quick-action-btn:hover {
+            background-color: var(--parents-light);
+            transform: translateY(-3px);
+        }
+        
+        .quick-action-btn i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--parents-color);
+        }
+        
+        .quick-action-btn span {
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .subject-progress {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .progress-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .period-selector {
+                flex-direction: column;
+            }
+            
+            .period-btn {
+                text-align: center;
+            }
+            
+            .menu-toggle {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 24px;
+                color: var(--text-primary);
+                cursor: pointer;
+            }
+        }
+        
+        /* Overlay for mobile menu */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        .menu-toggle {
+            display: none;
+        }
+        
+        /* Comparison Stats */
+        .comparison-stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-compare {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .improvement-up {
+            color: #10b981;
+        }
+        
+        .improvement-down {
+            color: #ef4444;
+        }
+        
+        /* Milestones */
+        .milestones {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .milestone {
+            text-align: center;
+        }
+        
+        .milestone-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--parents-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--parents-color);
+            margin: 0 auto 10px;
+        }
+        
+        .milestone-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .milestone.active .milestone-icon {
+            background-color: var(--parents-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-container">
+            <div class="logo">
+                <div class="logo-icon">D</div>
+                <div class="logo-text">DigiEdu</div>
+            </div>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="parents-dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="parents-progress.html" class="nav-item active">
+                <i class="fas fa-chart-line"></i>
+                <span>Progress Tracking</span>
+            </a>
+            <a href="parents-attendance.html" class="nav-item">
+                <i class="fas fa-clipboard-check"></i>
+                <span>Attendance</span>
+            </a>
+            <a href="parents-grades.html" class="nav-item">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Grades & Reports</span>
+            </a>
+            <a href="parents-schedule.html" class="nav-item">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Class Schedule</span>
+            </a>
+            <a href="parents-assignments.html" class="nav-item">
+                <i class="fas fa-tasks"></i>
+                <span>Assignments</span>
+            </a>
+            <a href="parents-messages.html" class="nav-item">
+                <i class="fas fa-comments"></i>
+                <span>Messages</span>
+            </a>
+            <a href="parents-fees.html" class="nav-item">
+                <i class="fas fa-receipt"></i>
+                <span>Fee Payments</span>
+            </a>
+        </div>
+        
+        <div class="user-profile">
+            <div class="user-avatar">MS</div>
+            <div class="user-info">
+                <h4>Michael Smith</h4>
+                <p>Parent of Alex Smith</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu Overlay -->
+    <div class="overlay"></div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Progress Tracking</h1>
+            </div>
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">2</span>
+                </button>
+                <button class="action-btn" id="export-report-btn">
+                    <i class="fas fa-download"></i>
+                    <span>Export Report</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="welcome-banner">
+            <div class="welcome-text">
+                <h2>Academic Progress Overview</h2>
+                <p>Track your child's performance and improvement over time</p>
+            </div>
+            <div class="child-selector">
+                <i class="fas fa-user-graduate"></i>
+                <select id="child-select">
+                    <option value="alex">Alex Smith (Grade 10-A)</option>
+                    <option value="sophia">Sophia Smith (Grade 8-B)</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="period-selector">
+            <button class="period-btn active">This Week</button>
+            <button class="period-btn">This Month</button>
+            <button class="period-btn">This Term</button>
+            <button class="period-btn">This Year</button>
+            <button class="period-btn">Custom Range</button>
+        </div>
+        
+        <div class="overall-progress">
+            <div class="overall-header">
+                <h3 class="overall-title">Overall Academic Performance</h3>
+                <div class="overall-grade grade-b">B+</div>
+            </div>
+            
+            <div class="progress-grid">
+                <div class="progress-card">
+                    <h3 class="grade-b">85%</h3>
+                    <p>Current Average</p>
+                </div>
+                <div class="progress-card">
+                    <h3 class="improvement-up">+3.2%</h3>
+                    <p>Improvement This Month</p>
+                </div>
+                <div class="progress-card">
+                    <h3>12</h3>
+                    <p>Assignments Completed</p>
+                </div>
+                <div class="progress-card">
+                    <h3 class="grade-a">92%</h3>
+                    <p>Best Subject (Mathematics)</p>
+                </div>
+            </div>
+            
+            <div class="comparison-stats">
+                <div class="stat-compare">
+                    <div class="stat-value improvement-up">+5%</div>
+                    <div class="stat-label">vs Last Month</div>
+                </div>
+                <div class="stat-compare">
+                    <div class="stat-value">87%</div>
+                    <div class="stat-label">Class Average</div>
+                </div>
+                <div class="stat-compare">
+                    <div class="stat-value improvement-up">+2</div>
+                    <div class="stat-label">Rank Improvement</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="subject-progress">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Mathematics</h3>
+                    <div class="subject-grade grade-a">A-</div>
+                </div>
+                
+                <div class="progress-chart">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 92%; background-color: #10b981;"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Previous: 88%</span>
+                        <span>Current: 92%</span>
+                        <span>Target: 95%</span>
+                    </div>
+                </div>
+                
+                <div class="assignment-list">
+                    <div class="assignment-item">
+                        <div class="assignment-icon" style="background-color: #10b981;">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div class="assignment-info">
+                            <h4>Integration Problems</h4>
+                            <p>Submitted: Nov 5, 2023</p>
+                        </div>
+                        <span class="assignment-grade grade-good">B+</span>
+                    </div>
+                    <div class="assignment-item">
+                        <div class="assignment-icon" style="background-color: #10b981;">
+                            <i class="fas fa-shapes"></i>
+                        </div>
+                        <div class="assignment-info">
+                            <h4>Trigonometry Quiz</h4>
+                            <p>Submitted: Oct 28, 2023</p>
+                        </div>
+                        <span class="assignment-grade grade-excellent">A</span>
+                    </div>
+                </div>
+                
+                <div class="trend-chart">
+                    <div class="chart-placeholder">
+                        <i class="fas fa-chart-line"></i>
+                        <p>Mathematics Progress Trend</p>
+                        <p style="font-size: 12px; margin-top: 10px;">Showing improvement over time</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">English</h3>
+                    <div class="subject-grade grade-c">C+</div>
+                </div>
+                
+                <div class="progress-chart">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78%; background-color: #f59e0b;"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Previous: 72%</span>
+                        <span>Current: 78%</span>
+                        <span>Target: 85%</span>
+                    </div>
+                </div>
+                
+                <div class="assignment-list">
+                    <div class="assignment-item">
+                        <div class="assignment-icon" style="background-color: #8b5cf6;">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="assignment-info">
+                            <h4>Essay Writing</h4>
+                            <p>Submitted: Nov 3, 2023</p>
+                        </div>
+                        <span class="assignment-grade grade-average">C+</span>
+                    </div>
+                    <div class="assignment-item">
+                        <div class="assignment-icon" style="background-color: #8b5cf6;">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <div class="assignment-info">
+                            <h4>Grammar Test</h4>
+                            <p>Submitted: Oct 25, 2023</p>
+                        </div>
+                        <span class="assignment-grade grade-poor">D+</span>
+                    </div>
+                </div>
+                
+                <div class="comments-list">
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <span class="comment-teacher">James Brown (English Teacher)</span>
+                            <span class="comment-date">Nov 5, 2023</span>
+                        </div>
+                        <div class="comment-text">
+                            Alex needs to focus more on grammar and sentence structure. Improvement seen in vocabulary usage.
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <span class="comment-teacher">Sarah Rodriguez (Advisor)</span>
+                            <span class="comment-date">Oct 30, 2023</span>
+                        </div>
+                        <div class="comment-text">
+                            Suggested extra reading practice and grammar exercises. Progress monitoring recommended.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="subject-progress">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Science</h3>
+                    <div class="subject-grade grade-b">B</div>
+                </div>
+                
+                <div class="progress-chart">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%; background-color: #3a57e8;"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Previous: 82%</span>
+                        <span>Current: 85%</span>
+                        <span>Target: 90%</span>
+                    </div>
+                </div>
+                
+                <div class="milestones">
+                    <div class="milestone active">
+                        <div class="milestone-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <div class="milestone-text">Lab Work</div>
+                    </div>
+                    <div class="milestone active">
+                        <div class="milestone-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="milestone-text">Theory</div>
+                    </div>
+                    <div class="milestone">
+                        <div class="milestone-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div class="milestone-text">Exams</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">History</h3>
+                    <div class="subject-grade grade-b">B+</div>
+                </div>
+                
+                <div class="progress-chart">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 88%; background-color: #3a57e8;"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Previous: 85%</span>
+                        <span>Current: 88%</span>
+                        <span>Target: 90%</span>
+                    </div>
+                </div>
+                
+                <div class="assignment-list">
+                    <div class="assignment-item">
+                        <div class="assignment-icon" style="background-color: #f59e0b;">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <div class="assignment-info">
+                            <h4>Civil War Essay</h4>
+                            <p>Submitted: Nov 1, 2023</p>
+                        </div>
+                        <span class="assignment-grade grade-good">B+</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Quick Actions</h3>
+            </div>
+            <div class="quick-actions">
+                <a href="parents-grades.html" class="quick-action-btn">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Detailed Report</span>
+                </a>
+                <a href="#" class="quick-action-btn" id="compare-performance-btn">
+                    <i class="fas fa-balance-scale"></i>
+                    <span>Compare Performance</span>
+                </a>
+                <a href="#" class="quick-action-btn" id="set-goals-btn">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Set Goals</span>
+                </a>
+                <a href="#" class="quick-action-btn" id="view-timeline-btn">
+                    <i class="fas fa-history"></i>
+                    <span>Progress Timeline</span>
+                </a>
+                <a href="parents-messages.html" class="quick-action-btn">
+                    <i class="fas fa-comments"></i>
+                    <span>Discuss Progress</span>
+                </a>
+                <a href="#" class="quick-action-btn" id="print-report-btn">
+                    <i class="fas fa-print"></i>
+                    <span>Print Report</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const overlay = document.querySelector('.overlay');
+            const sidebar = document.querySelector('.sidebar');
+            const notificationBtn = document.querySelector('.notification-btn');
+            const exportReportBtn = document.getElementById('export-report-btn');
+            const childSelect = document.getElementById('child-select');
+            const periodBtns = document.querySelectorAll('.period-btn');
+            const quickActionBtns = document.querySelectorAll('.quick-action-btn');
+            
+            // Mobile menu toggle
+            menuToggle.addEventListener('click', function() {
+                sidebar.classList.add('active');
+                overlay.classList.add('active');
+            });
+            
+            // Close sidebar when clicking overlay
+            overlay.addEventListener('click', function() {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+            
+            // Child selector
+            childSelect.addEventListener('change', function() {
+                const selectedChild = this.value;
+                if (selectedChild === 'alex') {
+                    updateProgressForChild('Alex Smith', 'Grade 10-A');
+                } else {
+                    updateProgressForChild('Sophia Smith', 'Grade 8-B');
+                }
+            });
+            
+            function updateProgressForChild(name, grade) {
+                // Update progress data based on child
+                const progressData = {
+                    'Alex Smith': {
+                        overall: 'B+',
+                        average: '85%',
+                        improvement: '+3.2%',
+                        assignments: 12,
+                        bestSubject: '92%',
+                        math: 'A-',
+                        english: 'C+',
+                        science: 'B',
+                        history: 'B+'
+                    },
+                    'Sophia Smith': {
+                        overall: 'A-',
+                        average: '90%',
+                        improvement: '+2.1%',
+                        assignments: 15,
+                        bestSubject: '96%',
+                        math: 'A',
+                        english: 'B+',
+                        science: 'A-',
+                        history: 'A'
+                    }
+                };
+                
+                const data = progressData[name];
+                
+                // Update overall stats
+                document.querySelector('.overall-grade').textContent = data.overall;
+                document.querySelector('.overall-grade').className = data.overall === 'A-' ? 'overall-grade grade-a' : 'overall-grade grade-b';
+                document.querySelectorAll('.progress-card h3')[0].textContent = data.average;
+                document.querySelectorAll('.progress-card h3')[1].textContent = data.improvement;
+                document.querySelectorAll('.progress-card h3')[2].textContent = data.assignments;
+                document.querySelectorAll('.progress-card h3')[3].textContent = data.bestSubject;
+                
+                // Update subject grades
+                document.querySelectorAll('.subject-grade')[0].textContent = data.math;
+                document.querySelectorAll('.subject-grade')[1].textContent = data.english;
+                document.querySelectorAll('.subject-grade')[2].textContent = data.science;
+                document.querySelectorAll('.subject-grade')[3].textContent = data.history;
+                
+                // Update progress bars based on grades
+                const mathPercent = data.math === 'A-' ? 92 : 96;
+                const englishPercent = data.english === 'C+' ? 78 : 88;
+                const sciencePercent = data.science === 'B' ? 85 : 92;
+                const historyPercent = data.history === 'B+' ? 88 : 95;
+                
+                document.querySelectorAll('.progress-fill')[0].style.width = mathPercent + '%';
+                document.querySelectorAll('.progress-fill')[1].style.width = englishPercent + '%';
+                document.querySelectorAll('.progress-fill')[2].style.width = sciencePercent + '%';
+                document.querySelectorAll('.progress-fill')[3].style.width = historyPercent + '%';
+                
+                alert(`Progress data updated for ${name} (${grade})`);
+            }
+            
+            // Period selector
+            periodBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    periodBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const period = this.textContent;
+                    alert(`Loading progress data for: ${period}`);
+                });
+            });
+            
+            // Export Report button
+            exportReportBtn.addEventListener('click', function() {
+                alert('Exporting progress report as PDF...\nIn a real app, this would generate and download a PDF report.');
+            });
+            
+            // Quick action buttons
+            quickActionBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    if (!this.href) {
+                        e.preventDefault();
+                        const action = this.querySelector('span').textContent;
+                        alert(`Opening ${action}...\nIn a real app, this would launch the feature.`);
+                    }
+                });
+            });
+            
+            // Notification button
+            notificationBtn.addEventListener('click', function() {
+                alert('You have 2 new notifications:\n1. New grade posted for Science\n2. Progress report available for download');
+            });
+            
+            // Animate progress bars on load
+            setTimeout(() => {
+                const progressBars = document.querySelectorAll('.progress-fill');
+                progressBars.forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 300);
+                });
+            }, 500);
+        });
+    </script>
+</body>
+</html>

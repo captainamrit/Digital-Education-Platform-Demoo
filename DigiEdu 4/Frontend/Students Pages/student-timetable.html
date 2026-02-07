@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timetable - Student | Digital Campus</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4CAF50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            
+            /* Subject Colors */
+            --math: #4361ee;
+            --physics: #f72585;
+            --chemistry: #7209b7;
+            --computer: #4cc9f0;
+            --english: #38b000;
+            --biology: #ff9e00;
+            --history: #9d4edd;
+            --art: #f94144;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 3px 0 10px rgba(0,0,0,0.1);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo h2 {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .student-info {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .student-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: white;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: bold;
+            border: 3px solid var(--accent);
+        }
+
+        .student-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .student-id {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .nav-menu {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-left-color: var(--accent);
+        }
+
+        .nav-item.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border-left-color: white;
+        }
+
+        .nav-item i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .logout {
+            margin-top: auto;
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 30px;
+            background-color: #f5f7fb;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .header h1 {
+            color: var(--dark);
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header h1 i {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .date-time {
+            color: var(--gray);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .date-time i {
+            color: var(--primary);
+        }
+
+        /* Timetable Controls */
+        .timetable-controls {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .week-navigation {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .week-btn {
+            background: var(--light);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--dark);
+            transition: all 0.3s;
+        }
+
+        .week-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .current-week {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .view-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .view-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--light-gray);
+            background: white;
+            color: var(--gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .view-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .today-btn {
+            margin-left: auto;
+            padding: 10px 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .today-btn:hover {
+            background: var(--secondary);
+        }
+
+        /* Weekly Timetable */
+        .weekly-timetable {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+
+        .timetable-header {
+            display: grid;
+            grid-template-columns: 100px repeat(5, 1fr);
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .time-header {
+            padding: 20px;
+            font-weight: 600;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .day-header {
+            padding: 20px;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .day-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .day-name {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .today .day-header {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .timetable-body {
+            display: grid;
+            grid-template-columns: 100px repeat(5, 1fr);
+        }
+
+        .time-slot {
+            padding: 15px;
+            border-right: 1px solid var(--light-gray);
+            border-bottom: 1px solid var(--light-gray);
+            text-align: center;
+            color: var(--gray);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .class-slot {
+            padding: 15px;
+            border-right: 1px solid var(--light-gray);
+            border-bottom: 1px solid var(--light-gray);
+            min-height: 120px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .class-slot:hover {
+            transform: scale(1.02);
+            z-index: 1;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .class-slot.empty {
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        .class-card {
+            height: 100%;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+        .class-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+        }
+
+        .class-math { background: var(--math); }
+        .class-physics { background: var(--physics); }
+        .class-chemistry { background: var(--chemistry); }
+        .class-computer { background: var(--computer); }
+        .class-english { background: var(--english); }
+        .class-biology { background: var(--biology); }
+        .class-history { background: var(--history); }
+        .class-art { background: var(--art); }
+
+        .class-card.math::before { background: #2a4bc9; }
+        .class-card.physics::before { background: #c51162; }
+        .class-card.chemistry::before { background: #560bad; }
+        .class-card.computer::before { background: #2aa3c9; }
+        .class-card.english::before { background: #2b8a3e; }
+        .class-card.biology::before { background: #cc7a00; }
+        .class-card.history::before { background: #7b2cbf; }
+        .class-card.art::before { background: #c1121f; }
+
+        .class-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .class-details {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .class-time {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .class-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-live { background: rgba(255,255,255,0.3); }
+        .status-upcoming { background: rgba(255,255,255,0.2); }
+        .status-missed { background: rgba(0,0,0,0.2); }
+
+        /* Subject Legend */
+        .subject-legend {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+
+        .legend-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border-radius: 8px;
+            background: var(--light);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .legend-item:hover {
+            background: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .legend-color {
+            width: 25px;
+            height: 25px;
+            border-radius: 6px;
+        }
+
+        .legend-text {
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        /* Today's Classes */
+        .today-classes {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .today-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .today-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .class-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .today-class-card {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-radius: 10px;
+            background: var(--light);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .today-class-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .class-time-badge {
+            background: var(--primary);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            min-width: 100px;
+            text-align: center;
+            margin-right: 20px;
+        }
+
+        .class-time-badge.live {
+            background: var(--danger);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .class-info {
+            flex: 1;
+        }
+
+        .class-subject {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .class-teacher {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .class-action {
+            padding: 8px 20px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-join {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-join:hover {
+            background: var(--secondary);
+        }
+
+        .btn-upcoming {
+            background: var(--light-gray);
+            color: var(--dark);
+        }
+
+        .btn-upcoming:hover {
+            background: #dee2e6;
+        }
+
+        /* Calendar View */
+        .calendar-view {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            border-radius: 10px;
+            padding: 15px;
+            background: var(--light);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .calendar-day:hover {
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .calendar-day.today {
+            background: var(--primary);
+            color: white;
+        }
+
+        .day-number {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .day-events {
+            margin-top: 10px;
+        }
+
+        .day-event {
+            font-size: 0.7rem;
+            padding: 2px 5px;
+            border-radius: 3px;
+            margin-bottom: 2px;
+            color: white;
+        }
+
+        /* Print Styles */
+        .print-btn {
+            padding: 10px 25px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .print-btn:hover {
+            background: #45a049;
+        }
+
+        @media print {
+            .sidebar, .header-actions, .timetable-controls, .print-btn {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 0;
+            }
+            .weekly-timetable {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .timetable-header, .timetable-body {
+                grid-template-columns: 80px repeat(5, 1fr);
+            }
+            .time-slot {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 200px;
+            }
+            .main-content {
+                margin-left: 200px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .timetable-header, .timetable-body {
+                grid-template-columns: 60px repeat(5, 1fr);
+            }
+            .class-slot {
+                min-height: 100px;
+                padding: 10px;
+            }
+            .class-title {
+                font-size: 0.9rem;
+            }
+            .class-details {
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                overflow: hidden;
+            }
+            .main-content {
+                margin-left: 70px;
+                padding: 20px;
+            }
+            .nav-item span, 
+            .logo h2, 
+            .student-info, 
+            .logout-btn span {
+                display: none;
+            }
+            .nav-item {
+                justify-content: center;
+                padding: 15px;
+            }
+            .nav-item i {
+                margin-right: 0;
+                font-size: 1.5rem;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .timetable-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .today-btn {
+                margin-left: 0;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .timetable-header, .timetable-body {
+                display: block;
+            }
+            .time-header, .day-header {
+                display: none;
+            }
+            .time-slot, .class-slot {
+                display: block;
+                border-right: none;
+            }
+            .class-slot::before {
+                content: attr(data-time);
+                display: block;
+                background: var(--light);
+                padding: 5px;
+                margin-bottom: 10px;
+                border-radius: 5px;
+                text-align: center;
+                font-weight: 600;
+                color: var(--gray);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>Digital<span>Campus</span></h2>
+            </div>
+            
+            <div class="student-info">
+                <div class="student-avatar">JS</div>
+                <div class="student-name">John Smith</div>
+                <div class="student-id">STU2024001</div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="student-dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="student-attendance.html" class="nav-item">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </a>
+                <a href="student-timetable.html" class="nav-item active">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Timetable</span>
+                </a>
+                <a href="student-liveclasses.html" class="nav-item">
+                    <i class="fas fa-video"></i>
+                    <span>Live Classes</span>
+                </a>
+                <a href="student-assignment.html" class="nav-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                </a>
+                <a href="student-examandresult.html" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Exams & Results</span>
+                </a>
+                <a href="student-studymaterials.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>Study Materials</span>
+                </a>
+                <a href="student-announcement.html" class="nav-item">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="student-chat.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Chat with Teachers</span>
+                </a>
+                <a href="student-activity.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>My Activity</span>
+                </a>
+                <a href="student-profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>My Profile</span>
+                </a>
+            </nav>
+
+            <div class="logout">
+                <button class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1><i class="fas fa-calendar-alt"></i> Timetable</h1>
+                <div class="header-actions">
+                    <button class="print-btn" onclick="printTimetable()">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                    <div class="date-time">
+                        <i class="fas fa-calendar"></i>
+                        <span id="current-date">Monday, October 23, 2023</span>
+                        <i class="fas fa-clock"></i>
+                        <span id="current-time">10:30 AM</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Timetable Controls -->
+            <section class="timetable-controls">
+                <div class="week-navigation">
+                    <button class="week-btn" id="prev-week">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="current-week" id="current-week">Week 42, Oct 23-27</div>
+                    <button class="week-btn" id="next-week">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="view-options">
+                    <button class="view-btn active" data-view="weekly">
+                        <i class="fas fa-calendar-week"></i> Weekly View
+                    </button>
+                    <button class="view-btn" data-view="daily">
+                        <i class="fas fa-calendar-day"></i> Daily View
+                    </button>
+                    <button class="view-btn" data-view="calendar">
+                        <i class="fas fa-calendar"></i> Monthly Calendar
+                    </button>
+                </div>
+
+                <button class="today-btn" onclick="goToToday()">
+                    <i class="fas fa-calendar-check"></i> Today
+                </button>
+            </section>
+
+            <!-- Weekly Timetable View -->
+            <section class="weekly-timetable" id="weekly-view">
+                <div class="timetable-header" id="timetable-header">
+                    <!-- Header will be populated by JavaScript -->
+                </div>
+                <div class="timetable-body" id="timetable-body">
+                    <!-- Timetable will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Calendar View -->
+            <section class="calendar-view" id="calendar-view">
+                <div class="calendar-grid" id="calendar-grid">
+                    <!-- Calendar will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Today's Classes -->
+            <section class="today-classes">
+                <div class="today-header">
+                    <h2 class="today-title">
+                        <i class="fas fa-clock"></i> Today's Schedule
+                    </h2>
+                    <div id="today-date">Monday, October 23, 2023</div>
+                </div>
+                <div class="class-list" id="today-classes">
+                    <!-- Today's classes will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Subject Legend -->
+            <section class="subject-legend">
+                <h3 class="legend-title">Subject Colors</h3>
+                <div class="legend-grid" id="subject-legend">
+                    <!-- Legend will be populated by JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Sample timetable data
+        const timetableData = {
+            timeSlots: [
+                "8:00 - 9:00",
+                "9:00 - 10:00", 
+                "10:00 - 11:00",
+                "11:00 - 12:00",
+                "12:00 - 1:00",
+                "1:00 - 2:00",
+                "2:00 - 3:00",
+                "3:00 - 4:00"
+            ],
+            days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            subjects: {
+                math: {
+                    name: "Mathematics",
+                    color: "var(--math)",
+                    teacher: "Prof. David Wilson",
+                    room: "Room 101"
+                },
+                physics: {
+                    name: "Physics",
+                    color: "var(--physics)",
+                    teacher: "Dr. Sarah Johnson",
+                    room: "Lab 201"
+                },
+                chemistry: {
+                    name: "Chemistry",
+                    color: "var(--chemistry)",
+                    teacher: "Mr. Robert Brown",
+                    room: "Lab 202"
+                },
+                computer: {
+                    name: "Computer Science",
+                    color: "var(--computer)",
+                    teacher: "Ms. Alice Chen",
+                    room: "Comp Lab"
+                },
+                english: {
+                    name: "English",
+                    color: "var(--english)",
+                    teacher: "Mrs. Emily Davis",
+                    room: "Room 102"
+                },
+                biology: {
+                    name: "Biology",
+                    color: "var(--biology)",
+                    teacher: "Dr. James Wilson",
+                    room: "Lab 203"
+                },
+                history: {
+                    name: "History",
+                    color: "var(--history)",
+                    teacher: "Mr. Thomas Clark",
+                    room: "Room 103"
+                },
+                art: {
+                    name: "Art & Design",
+                    color: "var(--art)",
+                    teacher: "Ms. Sophia Lee",
+                    room: "Art Studio"
+                }
+            },
+            schedule: [
+                // Monday
+                [
+                    { subject: "math", type: "lecture", status: "completed" },
+                    { subject: "physics", type: "lecture", status: "completed" },
+                    { subject: "chemistry", type: "lab", status: "upcoming" },
+                    { subject: null },
+                    { subject: "english", type: "lecture", status: "upcoming" },
+                    { subject: null },
+                    { subject: "computer", type: "lab", status: "upcoming" },
+                    { subject: "computer", type: "lab", status: "upcoming" }
+                ],
+                // Tuesday
+                [
+                    { subject: "physics", type: "lab", status: "upcoming" },
+                    { subject: "physics", type: "lab", status: "upcoming" },
+                    { subject: "math", type: "tutorial", status: "upcoming" },
+                    { subject: null },
+                    { subject: "biology", type: "lecture", status: "upcoming" },
+                    { subject: "history", type: "lecture", status: "upcoming" },
+                    { subject: null },
+                    { subject: "art", type: "workshop", status: "upcoming" }
+                ],
+                // Wednesday
+                [
+                    { subject: "chemistry", type: "lecture", status: "upcoming" },
+                    { subject: "english", type: "workshop", status: "upcoming" },
+                    { subject: null },
+                    { subject: "math", type: "lecture", status: "upcoming" },
+                    { subject: "physics", type: "lecture", status: "upcoming" },
+                    { subject: null },
+                    { subject: "computer", type: "lecture", status: "upcoming" },
+                    { subject: "computer", type: "project", status: "upcoming" }
+                ],
+                // Thursday
+                [
+                    { subject: "biology", type: "lab", status: "upcoming" },
+                    { subject: "biology", type: "lab", status: "upcoming" },
+                    { subject: "history", type: "seminar", status: "upcoming" },
+                    { subject: null },
+                    { subject: "math", type: "tutorial", status: "upcoming" },
+                    { subject: "english", type: "lecture", status: "upcoming" },
+                    { subject: null },
+                    { subject: "art", type: "studio", status: "upcoming" }
+                ],
+                // Friday
+                [
+                    { subject: "computer", type: "lecture", status: "upcoming" },
+                    { subject: "chemistry", type: "tutorial", status: "upcoming" },
+                    { subject: null },
+                    { subject: "physics", type: "seminar", status: "upcoming" },
+                    { subject: "math", type: "lab", status: "upcoming" },
+                    { subject: "math", type: "lab", status: "upcoming" },
+                    { subject: null },
+                    { subject: null }
+                ]
+            ]
+        };
+
+        // Current date tracking
+        let currentDate = new Date();
+        let currentWeekStart = getWeekStart(currentDate);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update date and time
+            function updateDateTime() {
+                const now = new Date();
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                document.getElementById('current-date').textContent = now.toLocaleDateString('en-US', options);
+                document.getElementById('current-time').textContent = now.toLocaleTimeString('en-US', {hour: '2-digit', minute:'2-digit'});
+                
+                // Update today's date
+                document.getElementById('today-date').textContent = now.toLocaleDateString('en-US', options);
+            }
+            
+            updateDateTime();
+            setInterval(updateDateTime, 60000);
+            
+            // Logout functionality
+            document.querySelector('.logout-btn').addEventListener('click', function() {
+                if(confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('edusmartUser');
+                    sessionStorage.removeItem('edusmartUser');
+                    window.location.href = '../index1.html';
+                }
+            });
+            
+            // Initialize timetable
+            renderWeeklyTimetable();
+            renderSubjectLegend();
+            updateTodayClasses();
+            
+            // Week navigation
+            document.getElementById('prev-week').addEventListener('click', function() {
+                currentWeekStart.setDate(currentWeekStart.getDate() - 7);
+                updateWeekDisplay();
+                renderWeeklyTimetable();
+            });
+            
+            document.getElementById('next-week').addEventListener('click', function() {
+                currentWeekStart.setDate(currentWeekStart.getDate() + 7);
+                updateWeekDisplay();
+                renderWeeklyTimetable();
+            });
+            
+            // View switching
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const view = this.dataset.view;
+                    switchView(view);
+                });
+            });
+        });
+        
+        // Get week start date
+        function getWeekStart(date) {
+            const d = new Date(date);
+            const day = d.getDay();
+            const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+            return new Date(d.setDate(diff));
+        }
+        
+        // Update week display
+        function updateWeekDisplay() {
+            const weekEnd = new Date(currentWeekStart);
+            weekEnd.setDate(weekEnd.getDate() + 4);
+            
+            const weekNumber = getWeekNumber(currentWeekStart);
+            const startStr = currentWeekStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            const endStr = weekEnd.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            
+            document.getElementById('current-week').textContent = `Week ${weekNumber}, ${startStr}-${endStr}`;
+        }
+        
+        // Get week number
+        function getWeekNumber(date) {
+            const firstDay = new Date(date.getFullYear(), 0, 1);
+            const pastDays = (date - firstDay) / 86400000;
+            return Math.ceil((pastDays + firstDay.getDay() + 1) / 7);
+        }
+        
+        // Render weekly timetable
+        function renderWeeklyTimetable() {
+            const header = document.getElementById('timetable-header');
+            const body = document.getElementById('timetable-body');
+            
+            // Clear existing content
+            header.innerHTML = '';
+            body.innerHTML = '';
+            
+            // Add time header
+            const timeHeader = document.createElement('div');
+            timeHeader.className = 'time-header';
+            timeHeader.textContent = 'Time';
+            header.appendChild(timeHeader);
+            
+            // Add day headers
+            const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+            const dayDates = [];
+            
+            for (let i = 0; i < 5; i++) {
+                const dayDate = new Date(currentWeekStart);
+                dayDate.setDate(dayDate.getDate() + i);
+                dayDates.push(dayDate);
+                
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'day-header';
+                if (isToday(dayDate)) {
+                    dayHeader.parentElement.classList.add('today');
+                }
+                
+                dayHeader.innerHTML = `
+                    <div class="day-number">${dayDate.getDate()}</div>
+                    <div class="day-name">${days[i]}</div>
+                `;
+                
+                header.appendChild(dayHeader);
+            }
+            
+            // Add time slots and classes
+            for (let timeIndex = 0; timeIndex < timetableData.timeSlots.length; timeIndex++) {
+                // Time slot cell
+                const timeSlot = document.createElement('div');
+                timeSlot.className = 'time-slot';
+                timeSlot.textContent = timetableData.timeSlots[timeIndex];
+                body.appendChild(timeSlot);
+                
+                // Class slots for each day
+                for (let dayIndex = 0; dayIndex < 5; dayIndex++) {
+                    const classSlot = document.createElement('div');
+                    classSlot.className = 'class-slot';
+                    classSlot.dataset.time = timetableData.timeSlots[timeIndex];
+                    classSlot.dataset.day = days[dayIndex];
+                    
+                    const scheduleItem = timetableData.schedule[dayIndex][timeIndex];
+                    
+                    if (scheduleItem && scheduleItem.subject) {
+                        const subject = timetableData.subjects[scheduleItem.subject];
+                        const classCard = document.createElement('div');
+                        classCard.className = `class-card ${scheduleItem.subject}`;
+                        
+                        // Determine status
+                        let status = scheduleItem.status;
+                        const now = new Date();
+                        const classTime = parseTime(timetableData.timeSlots[timeIndex]);
+                        
+                        if (status === 'upcoming') {
+                            const classDateTime = new Date(dayDates[dayIndex]);
+                            classDateTime.setHours(classTime.startHour, classTime.startMinute);
+                            
+                            if (classDateTime < now) {
+                                status = 'completed';
+                            } else if (classDateTime.getTime() - now.getTime() < 3600000) {
+                                status = 'soon';
+                            }
+                        }
+                        
+                        classCard.innerHTML = `
+                            <div class="class-title">${subject.name}</div>
+                            <div class="class-details">
+                                ${subject.teacher}<br>
+                                ${subject.room} • ${scheduleItem.type}
+                            </div>
+                            <div class="class-time">${timetableData.timeSlots[timeIndex]}</div>
+                            <div class="class-status status-${status}">${status}</div>
+                        `;
+                        
+                        // Add click event
+                        classCard.addEventListener('click', function() {
+                            showClassDetails(subject, scheduleItem, timetableData.timeSlots[timeIndex], dayDates[dayIndex]);
+                        });
+                        
+                        classSlot.appendChild(classCard);
+                    } else {
+                        classSlot.className += ' empty';
+                        classSlot.textContent = 'Free Period';
+                    }
+                    
+                    body.appendChild(classSlot);
+                }
+            }
+            
+            updateWeekDisplay();
+        }
+        
+        // Parse time string
+        function parseTime(timeStr) {
+            const [start, end] = timeStr.split(' - ');
+            const [startHour, startMinute] = start.split(':').map(Number);
+            const [endHour, endMinute] = end.split(':').map(Number);
+            
+            return {
+                startHour,
+                startMinute,
+                endHour,
+                endMinute
+            };
+        }
+        
+        // Check if date is today
+        function isToday(date) {
+            const today = new Date();
+            return date.getDate() === today.getDate() &&
+                   date.getMonth() === today.getMonth() &&
+                   date.getFullYear() === today.getFullYear();
+        }
+        
+        // Render subject legend
+        function renderSubjectLegend() {
+            const legend = document.getElementById('subject-legend');
+            legend.innerHTML = '';
+            
+            for (const [key, subject] of Object.entries(timetableData.subjects)) {
+                const legendItem = document.createElement('div');
+                legendItem.className = 'legend-item';
+                legendItem.dataset.subject = key;
+                
+                legendItem.innerHTML = `
+                    <div class="legend-color" style="background: ${subject.color}"></div>
+                    <div class="legend-text">${subject.name}</div>
+                `;
+                
+                // Add click event to filter
+                legendItem.addEventListener('click', function() {
+                    highlightSubject(key);
+                });
+                
+                legend.appendChild(legendItem);
+            }
+        }
+        
+        // Highlight subject in timetable
+        function highlightSubject(subjectKey) {
+            const classCards = document.querySelectorAll('.class-card');
+            
+            classCards.forEach(card => {
+                if (card.classList.contains(subjectKey)) {
+                    card.style.transform = 'scale(1.05)';
+                    card.style.boxShadow = '0 5px 20px rgba(0,0,0,0.2)';
+                    card.style.zIndex = '2';
+                    
+                    setTimeout(() => {
+                        card.style.transform = '';
+                        card.style.boxShadow = '';
+                        card.style.zIndex = '';
+                    }, 2000);
+                }
+            });
+        }
+        
+        // Update today's classes
+        function updateTodayClasses() {
+            const todayClasses = document.getElementById('today-classes');
+            todayClasses.innerHTML = '';
+            
+            const today = new Date();
+            const dayIndex = today.getDay() - 1; // Monday = 0
+            
+            if (dayIndex >= 0 && dayIndex < 5) {
+                const daySchedule = timetableData.schedule[dayIndex];
+                const now = new Date();
+                const currentHour = now.getHours();
+                const currentMinute = now.getMinutes();
+                
+                for (let i = 0; i < daySchedule.length; i++) {
+                    const scheduleItem = daySchedule[i];
+                    if (scheduleItem.subject) {
+                        const subject = timetableData.subjects[scheduleItem.subject];
+                        const time = parseTime(timetableData.timeSlots[i]);
+                        
+                        // Determine if class is live
+                        const isLive = currentHour >= time.startHour && 
+                                      currentHour <= time.endHour &&
+                                      currentMinute >= time.startMinute &&
+                                      currentMinute <= time.endMinute;
+                        
+                        const classCard = document.createElement('div');
+                        classCard.className = 'today-class-card';
+                        
+                        let timeBadgeClass = 'class-time-badge';
+                        let actionButton = '';
+                        
+                        if (isLive) {
+                            timeBadgeClass += ' live';
+                            actionButton = `
+                                <button class="class-action btn-join" onclick="joinClass('${scheduleItem.subject}')">
+                                    <i class="fas fa-video"></i> Join Now
+                                </button>
+                            `;
+                        } else if (time.startHour > currentHour) {
+                            actionButton = `
+                                <button class="class-action btn-upcoming">
+                                    <i class="fas fa-clock"></i> Upcoming
+                                </button>
+                            `;
+                        } else {
+                            actionButton = `
+                                <button class="class-action btn-upcoming">
+                                    <i class="fas fa-check"></i> Completed
+                                </button>
+                            `;
+                        }
+                        
+                        classCard.innerHTML = `
+                            <div class="${timeBadgeClass}">
+                                ${timetableData.timeSlots[i]}
+                            </div>
+                            <div class="class-info">
+                                <div class="class-subject">${subject.name}</div>
+                                <div class="class-teacher">
+                                    ${subject.teacher} • ${subject.room}
+                                </div>
+                            </div>
+                            ${actionButton}
+                        `;
+                        
+                        todayClasses.appendChild(classCard);
+                    }
+                }
+            }
+            
+            // If no classes today
+            if (todayClasses.children.length === 0) {
+                todayClasses.innerHTML = `
+                    <div style="text-align: center; padding: 30px; color: var(--gray);">
+                        <i class="fas fa-calendar-times fa-3x" style="margin-bottom: 15px;"></i>
+                        <h3>No classes scheduled for today</h3>
+                        <p>Enjoy your free day!</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Show class details
+        function showClassDetails(subject, scheduleItem, time, date) {
+            const details = `
+                Subject: ${subject.name}
+                Teacher: ${subject.teacher}
+                Room: ${subject.room}
+                Type: ${scheduleItem.type}
+                Time: ${time}
+                Date: ${date.toLocaleDateString()}
+                Status: ${scheduleItem.status}
+                
+                ${scheduleItem.status === 'upcoming' ? 'Class will start soon!' : 
+                  scheduleItem.status === 'completed' ? 'This class has ended.' :
+                  'Class is in progress.'}
+            `;
+            
+            alert(details);
+        }
+        
+        // Join class
+        function joinClass(subjectKey) {
+            const subject = timetableData.subjects[subjectKey];
+            alert(`Joining ${subject.name} class with ${subject.teacher}\n\nRedirecting to live class...`);
+            // In real app: window.location.href = 'student-liveclasses.html';
+        }
+        
+        // Go to today
+        function goToToday() {
+            currentDate = new Date();
+            currentWeekStart = getWeekStart(currentDate);
+            updateWeekDisplay();
+            renderWeeklyTimetable();
+            updateTodayClasses();
+            
+            // Switch to weekly view
+            switchView('weekly');
+        }
+        
+        // Switch view
+        function switchView(view) {
+            const weeklyView = document.getElementById('weekly-view');
+            const calendarView = document.getElementById('calendar-view');
+            
+            if (view === 'weekly') {
+                weeklyView.style.display = 'block';
+                calendarView.style.display = 'none';
+                renderWeeklyTimetable();
+            } else if (view === 'calendar') {
+                weeklyView.style.display = 'none';
+                calendarView.style.display = 'block';
+                renderCalendar();
+            } else if (view === 'daily') {
+                weeklyView.style.display = 'block';
+                calendarView.style.display = 'none';
+                // In real app, show daily view
+                alert('Daily view would show detailed schedule for selected day');
+            }
+        }
+        
+        // Render calendar
+        function renderCalendar() {
+            const calendarGrid = document.getElementById('calendar-grid');
+            calendarGrid.innerHTML = '';
+            
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startingDay = firstDay.getDay();
+            
+            // Add empty cells for days before month start
+            for (let i = 0; i < startingDay; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'calendar-day';
+                calendarGrid.appendChild(emptyCell);
+            }
+            
+            // Add days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayCell = document.createElement('div');
+                dayCell.className = 'calendar-day';
+                
+                const date = new Date(year, month, day);
+                if (isToday(date)) {
+                    dayCell.classList.add('today');
+                }
+                
+                dayCell.innerHTML = `
+                    <div class="day-number">${day}</div>
+                    <div class="day-events">
+                        ${getDayEvents(date)}
+                    </div>
+                `;
+                
+                dayCell.addEventListener('click', function() {
+                    showDaySchedule(date);
+                });
+                
+                calendarGrid.appendChild(dayCell);
+            }
+        }
+        
+        // Get events for a day
+        function getDayEvents(date) {
+            const dayIndex = date.getDay() - 1;
+            if (dayIndex < 0 || dayIndex > 4) return '';
+            
+            const daySchedule = timetableData.schedule[dayIndex];
+            let eventsHtml = '';
+            let eventCount = 0;
+            
+            for (const item of daySchedule) {
+                if (item && item.subject) {
+                    const subject = timetableData.subjects[item.subject];
+                    eventCount++;
+                    if (eventCount <= 3) {
+                        eventsHtml += `
+                            <div class="day-event" style="background: ${subject.color}">
+                                ${subject.name.substring(0, 3)}
+                            </div>
+                        `;
+                    }
+                }
+            }
+            
+            if (eventCount > 3) {
+                eventsHtml += `<div class="day-event" style="background: var(--gray)">+${eventCount - 3}</div>`;
+            }
+            
+            return eventsHtml;
+        }
+        
+        // Show day schedule
+        function showDaySchedule(date) {
+            const dayIndex = date.getDay() - 1;
+            if (dayIndex >= 0 && dayIndex < 5) {
+                const dayName = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'][dayIndex];
+                let scheduleText = `Schedule for ${date.toLocaleDateString()} (${dayName}):\n\n`;
+                
+                const daySchedule = timetableData.schedule[dayIndex];
+                for (let i = 0; i < daySchedule.length; i++) {
+                    const item = daySchedule[i];
+                    if (item && item.subject) {
+                        const subject = timetableData.subjects[item.subject];
+                        scheduleText += `${timetableData.timeSlots[i]}: ${subject.name} with ${subject.teacher}\n`;
+                    }
+                }
+                
+                alert(scheduleText);
+            } else {
+                alert('No classes scheduled for this day (weekend)');
+            }
+        }
+        
+        // Print timetable
+        function printTimetable() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

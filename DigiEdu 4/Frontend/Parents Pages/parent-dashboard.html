@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parents Dashboard - DigiEdu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary-color: #1a202c;
+            --accent-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --light-bg: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --sidebar-width: 260px;
+            --header-height: 70px;
+            --parents-color: #4361ee;
+            --parents-light: #e0e7ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar Styles - Parents Theme */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+        
+        .logo-container {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            height: var(--header-height);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background-color: var(--parents-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+        
+        .nav-menu {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+        
+        .nav-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        
+        .nav-item:hover {
+            background-color: var(--parents-light);
+            color: var(--parents-color);
+        }
+        
+        .nav-item.active {
+            background-color: var(--parents-light);
+            color: var(--parents-color);
+            border-left: 3px solid var(--parents-color);
+        }
+        
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .user-profile {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--parents-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .user-info h4 {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+        
+        .user-info p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 25px;
+        }
+        
+        .header h1 {
+            color: var(--secondary-color);
+            font-size: 28px;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger-color);
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .action-btn {
+            background-color: var(--parents-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .action-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Parents Dashboard Specific Styles */
+        .welcome-banner {
+            background: linear-gradient(to right, var(--parents-color), #5b6ee8);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .welcome-text h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .welcome-text p {
+            opacity: 0.9;
+        }
+        
+        .child-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+        
+        .child-selector select {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            outline: none;
+        }
+        
+        .child-selector option {
+            color: var(--text-primary);
+        }
+        
+        /* Child Overview */
+        .child-overview {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .view-all {
+            color: var(--parents-color);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        /* Child Profile */
+        .child-profile {
+            text-align: center;
+        }
+        
+        .child-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--parents-color), #5b6ee8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        .child-name {
+            font-size: 24px;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+        
+        .child-class {
+            font-size: 16px;
+            color: var(--parents-color);
+            margin-bottom: 15px;
+        }
+        
+        .child-info {
+            text-align: left;
+            margin-top: 20px;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .info-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        /* Performance Stats */
+        .performance-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+        }
+        
+        .stat-info h3 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .stat-info p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .icon-attendance {
+            background-color: #10b981;
+        }
+        
+        .icon-grades {
+            background-color: #8b5cf6;
+        }
+        
+        .icon-behavior {
+            background-color: #3a57e8;
+        }
+        
+        .icon-participation {
+            background-color: #f59e0b;
+        }
+        
+        /* Progress Charts */
+        .progress-chart {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .chart-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .chart-percentage {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--parents-color);
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background-color: var(--light-bg);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.5s ease-in-out;
+        }
+        
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        /* Recent Activity */
+        .activity-list {
+            list-style: none;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 16px;
+        }
+        
+        .activity-content h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        
+        .activity-content p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        .activity-time {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        /* Upcoming Items */
+        .upcoming-list {
+            list-style: none;
+        }
+        
+        .upcoming-item {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .upcoming-item:last-child {
+            border-bottom: none;
+        }
+        
+        .upcoming-date {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+        
+        .upcoming-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+        
+        .upcoming-class {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .quick-action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 10px;
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+        
+        .quick-action-btn:hover {
+            background-color: var(--parents-light);
+            transform: translateY(-3px);
+        }
+        
+        .quick-action-btn i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--parents-color);
+        }
+        
+        .quick-action-btn span {
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        /* Attendance Grid */
+        .attendance-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .attendance-day {
+            text-align: center;
+            padding: 10px 5px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .day-present {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        
+        .day-absent {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .day-late {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .day-holiday {
+            background-color: #f1f5f9;
+            color: #64748b;
+        }
+        
+        /* Message Teachers */
+        .teacher-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .teacher-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .teacher-item:hover {
+            background-color: var(--parents-light);
+        }
+        
+        .teacher-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--parents-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .teacher-info h4 {
+            font-size: 15px;
+            margin-bottom: 3px;
+        }
+        
+        .teacher-info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        .message-btn {
+            margin-left: auto;
+            background-color: var(--parents-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .message-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .child-overview {
+                grid-template-columns: 1fr;
+            }
+            
+            .performance-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .performance-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .attendance-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .menu-toggle {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 24px;
+                color: var(--text-primary);
+                cursor: pointer;
+            }
+        }
+        
+        /* Overlay for mobile menu */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        .menu-toggle {
+            display: none;
+        }
+        
+        /* Grade Badges */
+        .grade-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background-color: #f1f5f9;
+            color: var(--text-primary);
+        }
+        
+        .grade-a {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        
+        .grade-b {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+        
+        .grade-c {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .grade-d {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        
+        /* Alert Banner */
+        .alert-banner {
+            background-color: #fee2e2;
+            border-left: 4px solid var(--danger-color);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .alert-icon {
+            color: var(--danger-color);
+            font-size: 20px;
+        }
+        
+        .alert-content h4 {
+            color: #991b1b;
+            margin-bottom: 5px;
+        }
+        
+        .alert-content p {
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        /* Calendar Widget */
+        .calendar-widget {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .calendar-nav button {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        
+        .calendar-day {
+            text-align: center;
+            padding: 10px 5px;
+            font-size: 14px;
+            border-radius: 6px;
+        }
+        
+        .calendar-day.header {
+            font-weight: 600;
+            color: var(--text-secondary);
+            background-color: var(--light-bg);
+        }
+        
+        .calendar-day.today {
+            background-color: var(--parents-color);
+            color: white;
+        }
+        
+        .calendar-day.event {
+            background-color: var(--parents-light);
+            color: var(--parents-color);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-container">
+            <div class="logo">
+                <div class="logo-icon">D</div>
+                <div class="logo-text">DigiEdu</div>
+            </div>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="parents-dashboard.html" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="parents-progress.html" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Progress Tracking</span>
+            </a>
+            <a href="parents-attendance.html" class="nav-item">
+                <i class="fas fa-clipboard-check"></i>
+                <span>Attendance</span>
+            </a>
+            <a href="parents-grades.html" class="nav-item">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Grades & Reports</span>
+            </a>
+            <a href="parents-schedule.html" class="nav-item">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Class Schedule</span>
+            </a>
+            <a href="parents-assignments.html" class="nav-item">
+                <i class="fas fa-tasks"></i>
+                <span>Assignments</span>
+            </a>
+            <a href="parents-messages.html" class="nav-item">
+                <i class="fas fa-comments"></i>
+                <span>Messages</span>
+            </a>
+            <a href="parents-fees.html" class="nav-item">
+                <i class="fas fa-receipt"></i>
+                <span>Fee Payments</span>
+            </a>
+        </div>
+        
+        <div class="user-profile">
+            <div class="user-avatar">MS</div>
+            <div class="user-info">
+                <h4>Michael Smith</h4>
+                <p>Parent of Alex Smith</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu Overlay -->
+    <div class="overlay"></div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Parents Dashboard</h1>
+            </div>
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <button class="action-btn" id="message-teacher-btn">
+                    <i class="fas fa-envelope"></i>
+                    <span>Message Teacher</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="welcome-banner">
+            <div class="welcome-text">
+                <h2>Welcome back, Michael!</h2>
+                <p>Here's how your child is doing this week</p>
+            </div>
+            <div class="child-selector">
+                <i class="fas fa-user-graduate"></i>
+                <select id="child-select">
+                    <option value="alex">Alex Smith (Grade 10-A)</option>
+                    <option value="sophia">Sophia Smith (Grade 8-B)</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="alert-banner">
+            <div class="alert-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="alert-content">
+                <h4>Assignment Due Tomorrow</h4>
+                <p>Alex has a Calculus assignment due tomorrow. Make sure it's completed on time.</p>
+            </div>
+        </div>
+        
+        <div class="performance-stats">
+            <div class="stat-card">
+                <div class="stat-icon icon-attendance">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>96%</h3>
+                    <p>Attendance Rate</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon icon-grades">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>B+</h3>
+                    <p>Average Grade</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon icon-behavior">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Excellent</h3>
+                    <p>Class Behavior</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon icon-participation">
+                    <i class="fas fa-hand-paper"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>85%</h3>
+                    <p>Class Participation</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="child-overview">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Child Profile</h3>
+                </div>
+                <div class="child-profile">
+                    <div class="child-avatar">AS</div>
+                    <h3 class="child-name">Alex Smith</h3>
+                    <div class="child-class">Grade 10-A • Student ID: STU-2022-1142</div>
+                    
+                    <div class="child-info">
+                        <div class="info-item">
+                            <span class="info-label">Age</span>
+                            <span class="info-value">15 years</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Class Teacher</span>
+                            <span class="info-value">Sarah Rodriguez</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Enrollment Date</span>
+                            <span class="info-value">Sep 1, 2022</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Academic Year</span>
+                            <span class="info-value">2023-2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Weekly Attendance</h3>
+                    <a href="parents-attendance.html" class="view-all">View Details</a>
+                </div>
+                <div class="attendance-grid">
+                    <div class="attendance-day day-present">
+                        <div>Mon</div>
+                        <div>✓</div>
+                    </div>
+                    <div class="attendance-day day-present">
+                        <div>Tue</div>
+                        <div>✓</div>
+                    </div>
+                    <div class="attendance-day day-late">
+                        <div>Wed</div>
+                        <div>⚠️</div>
+                    </div>
+                    <div class="attendance-day day-present">
+                        <div>Thu</div>
+                        <div>✓</div>
+                    </div>
+                    <div class="attendance-day day-present">
+                        <div>Fri</div>
+                        <div>✓</div>
+                    </div>
+                    <div class="attendance-day day-holiday">
+                        <div>Sat</div>
+                        <div>-</div>
+                    </div>
+                    <div class="attendance-day day-holiday">
+                        <div>Sun</div>
+                        <div>-</div>
+                    </div>
+                </div>
+                
+                <div class="progress-chart">
+                    <div class="chart-header">
+                        <span class="chart-title">Mathematics Progress</span>
+                        <span class="chart-percentage">85%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%; background-color: var(--parents-color);"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Start</span>
+                        <span>Current</span>
+                        <span>Target: 90%</span>
+                    </div>
+                </div>
+                
+                <div class="progress-chart">
+                    <div class="chart-header">
+                        <span class="chart-title">English Progress</span>
+                        <span class="chart-percentage">78%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78%; background-color: #8b5cf6;"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Start</span>
+                        <span>Current</span>
+                        <span>Target: 85%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="child-overview">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Recent Activities</h3>
+                    <a href="parents-progress.html" class="view-all">View All</a>
+                </div>
+                <ul class="activity-list">
+                    <li class="activity-item">
+                        <div class="activity-icon" style="background-color: #10b981;">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Assignment Submitted</h4>
+                            <p>Calculus Integration Problems - Grade: B+</p>
+                        </div>
+                        <div class="activity-time">Today</div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon" style="background-color: #3a57e8;">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Class Participation</h4>
+                            <p>Active participation in Mathematics class</p>
+                        </div>
+                        <div class="activity-time">Yesterday</div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon" style="background-color: #f59e0b;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Late to Class</h4>
+                            <p>Arrived 5 minutes late on Wednesday</p>
+                        </div>
+                        <div class="activity-time">2 days ago</div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon" style="background-color: #8b5cf6;">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Quiz Performance</h4>
+                            <p>Scored 92% in Algebra quiz</p>
+                        </div>
+                        <div class="activity-time">3 days ago</div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Upcoming & Important</h3>
+                    <a href="parents-schedule.html" class="view-all">View Calendar</a>
+                </div>
+                <ul class="upcoming-list">
+                    <li class="upcoming-item">
+                        <div class="upcoming-date">Tomorrow • 9:00 AM</div>
+                        <div class="upcoming-title">Calculus Assignment Due</div>
+                        <div class="upcoming-class">Mathematics - Grade 10-A</div>
+                    </li>
+                    <li class="upcoming-item">
+                        <div class="upcoming-date">Nov 10, 2023 • 2:00 PM</div>
+                        <div class="upcoming-title">Parent-Teacher Meeting</div>
+                        <div class="upcoming-class">With Sarah Rodriguez</div>
+                    </li>
+                    <li class="upcoming-item">
+                        <div class="upcoming-date">Nov 15-20, 2023</div>
+                        <div class="upcoming-title">Midterm Examinations</div>
+                        <div class="upcoming-class">All Subjects</div>
+                    </li>
+                    <li class="upcoming-item">
+                        <div class="upcoming-date">Nov 25, 2023</div>
+                        <div class="upcoming-title">School Science Fair</div>
+                        <div class="upcoming-class">Participation Required</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Message Teachers</h3>
+                <a href="parents-messages.html" class="view-all">View All Messages</a>
+            </div>
+            <div class="teacher-list">
+                <div class="teacher-item">
+                    <div class="teacher-avatar">SR</div>
+                    <div class="teacher-info">
+                        <h4>Sarah Rodriguez</h4>
+                        <p>Mathematics Teacher • Grade 10-A</p>
+                    </div>
+                    <button class="message-btn">Message</button>
+                </div>
+                <div class="teacher-item">
+                    <div class="teacher-avatar">JB</div>
+                    <div class="teacher-info">
+                        <h4>James Brown</h4>
+                        <p>English Teacher • Grade 10-A</p>
+                    </div>
+                    <button class="message-btn">Message</button>
+                </div>
+                <div class="teacher-item">
+                    <div class="teacher-avatar">ES</div>
+                    <div class="teacher-info">
+                        <h4>Emily Scott</h4>
+                        <p>Science Teacher • Grade 10-A</p>
+                    </div>
+                    <button class="message-btn">Message</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Quick Actions</h3>
+            </div>
+            <div class="quick-actions">
+                <a href="parents-grades.html" class="quick-action-btn">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>View Report Card</span>
+                </a>
+                <a href="parents-fees.html" class="quick-action-btn">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Pay Fees</span>
+                </a>
+                <a href="parents-attendance.html" class="quick-action-btn">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>View Attendance</span>
+                </a>
+                <a href="parents-schedule.html" class="quick-action-btn">
+                    <i class="fas fa-clock"></i>
+                    <span>Class Schedule</span>
+                </a>
+                <a href="parents-assignments.html" class="quick-action-btn">
+                    <i class="fas fa-tasks"></i>
+                    <span>Check Assignments</span>
+                </a>
+                <a href="#" class="quick-action-btn" id="request-meeting-btn">
+                    <i class="fas fa-handshake"></i>
+                    <span>Request Meeting</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const overlay = document.querySelector('.overlay');
+            const sidebar = document.querySelector('.sidebar');
+            const notificationBtn = document.querySelector('.notification-btn');
+            const messageTeacherBtn = document.getElementById('message-teacher-btn');
+            const childSelect = document.getElementById('child-select');
+            const quickActionBtns = document.querySelectorAll('.quick-action-btn');
+            const messageBtns = document.querySelectorAll('.message-btn');
+            const requestMeetingBtn = document.getElementById('request-meeting-btn');
+            
+            // Mobile menu toggle
+            menuToggle.addEventListener('click', function() {
+                sidebar.classList.add('active');
+                overlay.classList.add('active');
+            });
+            
+            // Close sidebar when clicking overlay
+            overlay.addEventListener('click', function() {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+            
+            // Child selector
+            childSelect.addEventListener('change', function() {
+                const selectedChild = this.value;
+                if (selectedChild === 'alex') {
+                    alert('Switching to Alex Smith profile...');
+                    updateDashboardForChild('Alex Smith', 'Grade 10-A', 'AS');
+                } else {
+                    alert('Switching to Sophia Smith profile...');
+                    updateDashboardForChild('Sophia Smith', 'Grade 8-B', 'SS');
+                }
+            });
+            
+            function updateDashboardForChild(name, grade, initials) {
+                // Update child name and grade in the welcome banner
+                document.querySelector('.child-name').textContent = name;
+                document.querySelector('.child-class').textContent = grade;
+                document.querySelector('.child-avatar').textContent = initials;
+                
+                // Update stats based on child (in a real app, this would fetch from API)
+                const stats = {
+                    'Alex Smith': { attendance: '96%', grade: 'B+', behavior: 'Excellent', participation: '85%' },
+                    'Sophia Smith': { attendance: '98%', grade: 'A-', behavior: 'Good', participation: '92%' }
+                };
+                
+                const childStats = stats[name];
+                
+                document.querySelectorAll('.stat-info h3')[0].textContent = childStats.attendance;
+                document.querySelectorAll('.stat-info h3')[1].textContent = childStats.grade;
+                document.querySelectorAll('.stat-info h3')[2].textContent = childStats.behavior;
+                document.querySelectorAll('.stat-info h3')[3].textContent = childStats.participation;
+                
+                // Update notification
+                alert(`Dashboard updated for ${name} (${grade})`);
+            }
+            
+            // Message Teacher button
+            messageTeacherBtn.addEventListener('click', function() {
+                alert('Opening message composer...\nIn a real app, this would open a messaging interface to contact teachers.');
+            });
+            
+            // Individual teacher message buttons
+            messageBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const teacherName = this.parentElement.querySelector('.teacher-info h4').textContent;
+                    alert(`Opening message to ${teacherName}...\nIn a real app, this would open a messaging interface.`);
+                });
+            });
+            
+            // Request Meeting button
+            requestMeetingBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Opening meeting request form...\nIn a real app, this would open a form to request a parent-teacher meeting.');
+            });
+            
+            // Quick action buttons
+            quickActionBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    if (this.id !== 'request-meeting-btn') {
+                        e.preventDefault();
+                        const action = this.querySelector('span').textContent;
+                        alert(`Opening ${action}...\nIn a real app, this would navigate to the appropriate page.`);
+                    }
+                });
+            });
+            
+            // Notification button
+            notificationBtn.addEventListener('click', function() {
+                alert('You have 3 new notifications:\n1. New grade posted for Mathematics\n2. Parent-teacher meeting confirmed\n3. School event reminder');
+            });
+            
+            // Initialize progress bars animation
+            setTimeout(() => {
+                const progressBars = document.querySelectorAll('.progress-fill');
+                progressBars.forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 300);
+                });
+            }, 500);
+            
+            // Simulate real-time updates
+            setInterval(() => {
+                const notificationBadge = document.querySelector('.notification-badge');
+                const currentCount = parseInt(notificationBadge.textContent);
+                
+                // Randomly add notifications (simulating real updates)
+                if (Math.random() > 0.7 && currentCount < 5) {
+                    notificationBadge.textContent = currentCount + 1;
+                }
+            }, 30000);
+        });
+    </script>
+</body>
+</html>

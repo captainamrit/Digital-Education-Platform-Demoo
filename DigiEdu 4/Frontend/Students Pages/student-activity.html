@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Activity - Student | Digital Campus</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4CAF50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            
+            /* Activity Categories */
+            --study: #4361ee;
+            --class: #7209b7;
+            --assignment: #4CAF50;
+            --exam: #f72585;
+            --web: #ff9e00;
+            --app: #9d4edd;
+            --productive: #38b000;
+            --distracting: #f94144;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 3px 0 10px rgba(0,0,0,0.1);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo h2 {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .student-info {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .student-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: white;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: bold;
+            border: 3px solid var(--accent);
+        }
+
+        .student-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .student-id {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .nav-menu {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-left-color: var(--accent);
+        }
+
+        .nav-item.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border-left-color: white;
+        }
+
+        .nav-item i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .logout {
+            margin-top: auto;
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 30px;
+            background-color: #f5f7fb;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .header h1 {
+            color: var(--dark);
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header h1 i {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .date-time {
+            color: var(--gray);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .date-time i {
+            color: var(--primary);
+        }
+
+        /* Activity Summary */
+        .activity-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+        }
+
+        .card-study::before { background: var(--study); }
+        .card-class::before { background: var(--class); }
+        .card-focus::before { background: var(--success); }
+        .card-distracted::before { background: var(--danger); }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .icon-study { background: var(--study); }
+        .icon-class { background: var(--class); }
+        .icon-focus { background: var(--success); }
+        .icon-distracted { background: var(--danger); }
+
+        .card-value {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+
+        .card-study .card-value { color: var(--study); }
+        .card-class .card-value { color: var(--class); }
+        .card-focus .card-value { color: var(--success); }
+        .card-distracted .card-value { color: var(--danger); }
+
+        .card-subtitle {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .card-trend {
+            font-size: 0.85rem;
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .trend-up { background: rgba(76, 175, 80, 0.1); color: var(--success); }
+        .trend-down { background: rgba(244, 67, 54, 0.1); color: var(--danger); }
+        .trend-neutral { background: rgba(108, 117, 125, 0.1); color: var(--gray); }
+
+        /* Activity Controls */
+        .activity-controls {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .date-range {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .date-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--light-gray);
+            background: white;
+            color: var(--gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .date-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .date-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .current-range {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .view-options {
+            display: flex;
+            gap: 10px;
+            margin-left: auto;
+        }
+
+        .view-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--light-gray);
+            background: white;
+            color: var(--gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .view-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .export-btn {
+            padding: 10px 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .export-btn:hover {
+            background: var(--secondary);
+        }
+
+        /* Time Distribution */
+        .time-distribution {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .distribution-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .distribution-chart {
+            position: relative;
+            height: 250px;
+        }
+
+        .distribution-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .distribution-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-radius: 10px;
+            background: var(--light);
+            transition: all 0.3s;
+        }
+
+        .distribution-item:hover {
+            background: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .item-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            margin-right: 15px;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .item-details {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Activity Timeline */
+        .activity-timeline {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .timeline-container {
+            position: relative;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .timeline-day {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .day-header {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline-items {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            border-radius: 10px;
+            background: var(--light);
+            transition: all 0.3s;
+            border-left: 4px solid var(--primary);
+        }
+
+        .timeline-item:hover {
+            background: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+        .item-study { border-left-color: var(--study); }
+        .item-class { border-left-color: var(--class); }
+        .item-assignment { border-left-color: var(--assignment); }
+        .item-exam { border-left-color: var(--exam); }
+        .item-web { border-left-color: var(--web); }
+        .item-app { border-left-color: var(--app); }
+
+        .timeline-time {
+            min-width: 100px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-right: 20px;
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .timeline-details {
+            display: flex;
+            gap: 15px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .timeline-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 2px solid var(--light-gray);
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* App & Website Usage */
+        .usage-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .usage-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .usage-tab {
+            padding: 10px 25px;
+            border: 2px solid var(--light-gray);
+            background: white;
+            color: var(--gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .usage-tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .usage-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .usage-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-radius: 10px;
+            background: var(--light);
+            transition: all 0.3s;
+        }
+
+        .usage-item:hover {
+            background: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .usage-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-right: 20px;
+            background: var(--primary);
+        }
+
+        .usage-info {
+            flex: 1;
+        }
+
+        .usage-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .usage-category {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        .usage-progress {
+            height: 6px;
+            background: var(--light-gray);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-study { background: var(--study); }
+        .progress-productive { background: var(--productive); }
+        .progress-distracting { background: var(--distracting); }
+
+        .usage-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Productivity Score */
+        .productivity-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .score-container {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .score-value {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .score-meter {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .score-ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            padding: 10px;
+            background: conic-gradient(
+                var(--success) 0% 75%,
+                var(--warning) 75% 90%,
+                var(--danger) 90% 100%
+            );
+            mask: radial-gradient(transparent 70%, white 70%);
+        }
+
+        .score-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .score-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .score-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .productivity-tips {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .tips-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .tips-list {
+            list-style: none;
+        }
+
+        .tips-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tips-list li:last-child {
+            border-bottom: none;
+        }
+
+        .tips-list i {
+            color: var(--success);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--light-gray);
+        }
+
+        /* Print Styles */
+        @media print {
+            .sidebar, .header-actions, .activity-controls, .action-btn, .export-btn {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 0;
+            }
+            .summary-card, .time-distribution, .activity-timeline {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 200px;
+            }
+            .main-content {
+                margin-left: 200px;
+            }
+            .distribution-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                overflow: hidden;
+            }
+            .main-content {
+                margin-left: 70px;
+                padding: 20px;
+            }
+            .nav-item span, 
+            .logo h2, 
+            .student-info, 
+            .logout-btn span {
+                display: none;
+            }
+            .nav-item {
+                justify-content: center;
+                padding: 15px;
+            }
+            .nav-item i {
+                margin-right: 0;
+                font-size: 1.5rem;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .activity-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .view-options {
+                margin-left: 0;
+                justify-content: center;
+            }
+            .timeline-time {
+                min-width: 80px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .activity-summary {
+                grid-template-columns: 1fr;
+            }
+            .usage-grid {
+                grid-template-columns: 1fr;
+            }
+            .score-meter {
+                width: 150px;
+                height: 150px;
+            }
+            .score-value {
+                font-size: 3rem;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>Digital<span>Campus</span></h2>
+            </div>
+            
+            <div class="student-info">
+                <div class="student-avatar">JS</div>
+                <div class="student-name">John Smith</div>
+                <div class="student-id">STU2024001</div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="student-dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="student-attendance.html" class="nav-item">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </a>
+                <a href="student-timetable.html" class="nav-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Timetable</span>
+                </a>
+                <a href="student-liveclasses.html" class="nav-item">
+                    <i class="fas fa-video"></i>
+                    <span>Live Classes</span>
+                </a>
+                <a href="student-assignment.html" class="nav-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                </a>
+                <a href="student-examandresult.html" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Exams & Results</span>
+                </a>
+                <a href="student-studymaterials.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>Study Materials</span>
+                </a>
+                <a href="student-announcement.html" class="nav-item">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="student-chat.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Chat with Teachers</span>
+                </a>
+                <a href="student-activity.html" class="nav-item active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>My Activity</span>
+                </a>
+                <a href="student-profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>My Profile</span>
+                </a>
+            </nav>
+
+            <div class="logout">
+                <button class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1><i class="fas fa-chart-line"></i> My Activity</h1>
+                <div class="header-actions">
+                    <button class="export-btn" onclick="exportReport()">
+                        <i class="fas fa-download"></i> Export Report
+                    </button>
+                    <div class="date-time">
+                        <i class="fas fa-calendar"></i>
+                        <span id="current-date">Monday, October 23, 2023</span>
+                        <i class="fas fa-clock"></i>
+                        <span id="current-time">10:30 AM</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Activity Summary -->
+            <section class="activity-summary">
+                <div class="summary-card card-study">
+                    <div class="card-header">
+                        <div class="card-title">Study Time</div>
+                        <div class="card-icon icon-study">
+                            <i class="fas fa-book"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">8h 42m</div>
+                    <div class="card-subtitle">This Week</div>
+                    <div class="card-trend trend-up">
+                        <i class="fas fa-arrow-up"></i> 12% more than last week
+                    </div>
+                </div>
+
+                <div class="summary-card card-class">
+                    <div class="card-header">
+                        <div class="card-title">Class Attendance</div>
+                        <div class="card-icon icon-class">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">100%</div>
+                    <div class="card-subtitle">All classes attended</div>
+                    <div class="card-trend trend-up">
+                        <i class="fas fa-check-circle"></i> Perfect attendance
+                    </div>
+                </div>
+
+                <div class="summary-card card-focus">
+                    <div class="card-header">
+                        <div class="card-title">Focus Rate</div>
+                        <div class="card-icon icon-focus">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">82%</div>
+                    <div class="card-subtitle">Productive time ratio</div>
+                    <div class="card-trend trend-up">
+                        <i class="fas fa-arrow-up"></i> Improving
+                    </div>
+                </div>
+
+                <div class="summary-card card-distracted">
+                    <div class="card-header">
+                        <div class="card-title">Distracted Time</div>
+                        <div class="card-icon icon-distracted">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">1h 18m</div>
+                    <div class="card-subtitle">This Week</div>
+                    <div class="card-trend trend-down">
+                        <i class="fas fa-arrow-down"></i> 25% less than last week
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activity Controls -->
+            <section class="activity-controls">
+                <div class="date-range">
+                    <button class="date-btn" data-range="today">
+                        <i class="fas fa-calendar-day"></i> Today
+                    </button>
+                    <button class="date-btn active" data-range="week">
+                        <i class="fas fa-calendar-week"></i> This Week
+                    </button>
+                    <button class="date-btn" data-range="month">
+                        <i class="fas fa-calendar-alt"></i> This Month
+                    </button>
+                    <div class="current-range" id="current-range">Oct 16-22, 2023</div>
+                </div>
+
+                <div class="view-options">
+                    <button class="view-btn active" data-view="overview">
+                        <i class="fas fa-chart-pie"></i> Overview
+                    </button>
+                    <button class="view-btn" data-view="detailed">
+                        <i class="fas fa-list"></i> Detailed
+                    </button>
+                    <button class="view-btn" data-view="apps">
+                        <i class="fas fa-laptop"></i> App Usage
+                    </button>
+                </div>
+
+                <button class="date-btn" onclick="setCustomDate()">
+                    <i class="fas fa-calendar-plus"></i> Custom Range
+                </button>
+            </section>
+
+            <!-- Time Distribution -->
+            <section class="time-distribution">
+                <h2 class="section-title">
+                    <i class="fas fa-clock"></i> Time Distribution
+                    <span class="time-total" id="time-total">24h 30m Total</span>
+                </h2>
+                <div class="distribution-grid">
+                    <div class="distribution-chart">
+                        <canvas id="time-chart"></canvas>
+                    </div>
+                    <div class="distribution-list" id="distribution-list">
+                        <!-- Distribution items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activity Timeline -->
+            <section class="activity-timeline">
+                <h2 class="section-title">
+                    <i class="fas fa-stream"></i> Recent Activity Timeline
+                    <span class="timeline-count" id="timeline-count">42 activities today</span>
+                </h2>
+                <div class="timeline-container" id="timeline-container">
+                    <!-- Timeline will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- App & Website Usage -->
+            <section class="usage-section">
+                <h2 class="section-title">
+                    <i class="fas fa-laptop"></i> App & Website Usage
+                    <span class="usage-count" id="usage-count">15 apps tracked</span>
+                </h2>
+                
+                <div class="usage-tabs">
+                    <button class="usage-tab active" data-tab="productive">
+                        <i class="fas fa-check-circle"></i> Productive
+                    </button>
+                    <button class="usage-tab" data-tab="distracting">
+                        <i class="fas fa-times-circle"></i> Distracting
+                    </button>
+                    <button class="usage-tab" data-tab="all">
+                        <i class="fas fa-list"></i> All Apps
+                    </button>
+                </div>
+
+                <div class="usage-grid" id="usage-grid">
+                    <!-- App usage will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Productivity Score -->
+            <section class="productivity-section">
+                <h2 class="section-title">
+                    <i class="fas fa-tachometer-alt"></i> Productivity Score
+                    <span class="score-update">Updated daily</span>
+                </h2>
+                
+                <div class="score-container">
+                    <div class="score-value" id="score-value">8.2</div>
+                    <div class="score-label">Out of 10</div>
+                    <div class="score-meter">
+                        <div class="score-ring"></div>
+                        <div class="score-center">
+                            <div class="score-text" id="score-text">8.2</div>
+                            <div class="score-description">Good</div>
+                        </div>
+                    </div>
+                    <p>Your productivity is better than 78% of students</p>
+                </div>
+
+                <div class="productivity-tips">
+                    <h3 class="tips-title">
+                        <i class="fas fa-lightbulb"></i> Tips to Improve Productivity
+                    </h3>
+                    <ul class="tips-list" id="productivity-tips">
+                        <!-- Tips will be populated by JavaScript -->
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Activity Details Modal -->
+    <div class="modal" id="activity-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Activity Details</h2>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="activity-details-content">
+                <!-- Activity details will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample activity data
+        const activityData = {
+            timeDistribution: [
+                { category: "Study", color: "var(--study)", hours: 8.7, percentage: 36, description: "Self-study and homework" },
+                { category: "Classes", color: "var(--class)", hours: 6.5, percentage: 27, description: "Live and recorded classes" },
+                { category: "Assignments", color: "var(--assignment)", hours: 3.2, percentage: 13, description: "Assignment work and projects" },
+                { category: "Exams", color: "var(--exam)", hours: 1.5, percentage: 6, description: "Exam preparation and tests" },
+                { category: "Productive Web", color: "var(--productive)", hours: 2.1, percentage: 9, description: "Educational websites" },
+                { category: "Distracting", color: "var(--distracting)", hours: 1.3, percentage: 5, description: "Social media and entertainment" }
+            ],
+            timeline: [
+                {
+                    date: "2023-10-23",
+                    activities: [
+                        { time: "08:00 - 09:00", type: "class", title: "Mathematics Live Class", details: "Calculus - Chapter 5", duration: "60 min", focus: 85, category: "class" },
+                        { time: "09:15 - 10:30", type: "study", title: "Self Study - Physics", details: "Quantum mechanics problems", duration: "75 min", focus: 92, category: "study" },
+                        { time: "10:45 - 11:45", type: "assignment", title: "Computer Science Project", details: "Web development - Frontend", duration: "60 min", focus: 88, category: "assignment" },
+                        { time: "12:00 - 12:30", type: "web", title: "Research - Wikipedia", details: "History research for essay", duration: "30 min", focus: 78, category: "productive" },
+                        { time: "13:00 - 14:00", type: "class", title: "Chemistry Recorded Lecture", details: "Organic chemistry basics", duration: "60 min", focus: 82, category: "class" },
+                        { time: "14:30 - 15:30", type: "exam", title: "Mock Test - Mathematics", details: "Chapter 1-4 revision test", duration: "60 min", focus: 90, category: "exam" },
+                        { time: "16:00 - 16:45", type: "app", title: "YouTube - Educational", details: "Watched physics tutorials", duration: "45 min", focus: 75, category: "productive" },
+                        { time: "17:00 - 17:30", type: "app", title: "Instagram", details: "Social media browsing", duration: "30 min", focus: 40, category: "distracting" }
+                    ]
+                },
+                {
+                    date: "2023-10-22",
+                    activities: [
+                        { time: "09:00 - 10:30", type: "study", title: "English Literature", details: "Essay writing practice", duration: "90 min", focus: 80, category: "study" },
+                        { time: "11:00 - 12:00", type: "class", title: "Physics Lab Session", details: "Experiment #3 recording", duration: "60 min", focus: 85, category: "class" },
+                        { time: "14:00 - 15:30", type: "assignment", title: "History Research Paper", details: "World War II analysis", duration: "90 min", focus: 88, category: "assignment" }
+                    ]
+                }
+            ],
+            appUsage: [
+                { name: "Google Classroom", category: "productive", time: "3h 42m", percentage: 15, icon: "fas fa-chalkboard", color: "#4285F4" },
+                { name: "VS Code", category: "productive", time: "2h 18m", percentage: 9, icon: "fas fa-code", color: "#007ACC" },
+                { name: "Google Docs", category: "productive", time: "1h 45m", percentage: 7, icon: "fas fa-file-word", color: "#34A853" },
+                { name: "YouTube Education", category: "productive", time: "1h 30m", percentage: 6, icon: "fas fa-play-circle", color: "#FF0000" },
+                { name: "Wikipedia", category: "productive", time: "1h 15m", percentage: 5, icon: "fas fa-wikipedia-w", color: "#636466" },
+                { name: "Instagram", category: "distracting", time: "1h 10m", percentage: 5, icon: "fab fa-instagram", color: "#E4405F" },
+                { name: "Netflix", category: "distracting", time: "45m", percentage: 3, icon: "fas fa-film", color: "#E50914" },
+                { name: "WhatsApp", category: "distracting", time: "35m", percentage: 2, icon: "fab fa-whatsapp", color: "#25D366" },
+                { name: "Spotify", category: "neutral", time: "2h 10m", percentage: 9, icon: "fab fa-spotify", color: "#1DB954" }
+            ],
+            productivityTips: [
+                "Take regular breaks every 45-60 minutes to maintain focus",
+                "Use the Pomodoro technique for better time management",
+                "Close distracting apps during study sessions",
+                "Set specific goals for each study session",
+                "Review your activity log daily to identify patterns",
+                "Use website blockers during focused work time",
+                "Schedule your most challenging tasks for peak focus hours",
+                "Keep your study area organized and distraction-free"
+            ]
+        };
+
+        // Current date range
+        let currentRange = 'week';
+        let currentDateRange = {
+            start: new Date('2023-10-16'),
+            end: new Date('2023-10-22')
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update date and time
+            function updateDateTime() {
+                const now = new Date();
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                document.getElementById('current-date').textContent = now.toLocaleDateString('en-US', options);
+                document.getElementById('current-time').textContent = now.toLocaleTimeString('en-US', {hour: '2-digit', minute:'2-digit'});
+            }
+            
+            updateDateTime();
+            setInterval(updateDateTime, 60000);
+            
+            // Logout functionality
+            document.querySelector('.logout-btn').addEventListener('click', function() {
+                if(confirm('Are you sure you want to logout?')) {
+                    window.location.href = 'index1.html';
+                }
+            });
+            
+            // Initialize
+            updateDateRangeDisplay();
+            renderTimeDistribution();
+            renderTimeline();
+            renderAppUsage();
+            renderProductivityTips();
+            
+            // Date range switching
+            document.querySelectorAll('.date-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.date-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const range = this.dataset.range;
+                    changeDateRange(range);
+                });
+            });
+            
+            // View switching
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const view = this.dataset.view;
+                    switchView(view);
+                });
+            });
+            
+            // Usage tab switching
+            document.querySelectorAll('.usage-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.usage-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const tabType = this.dataset.tab;
+                    filterAppUsage(tabType);
+                });
+            });
+        });
+        
+        // Change date range
+        function changeDateRange(range) {
+            currentRange = range;
+            const now = new Date();
+            
+            switch(range) {
+                case 'today':
+                    currentDateRange.start = new Date(now);
+                    currentDateRange.end = new Date(now);
+                    break;
+                case 'week':
+                    const weekStart = new Date(now);
+                    weekStart.setDate(now.getDate() - now.getDay() + 1);
+                    const weekEnd = new Date(weekStart);
+                    weekEnd.setDate(weekStart.getDate() + 6);
+                    currentDateRange.start = weekStart;
+                    currentDateRange.end = weekEnd;
+                    break;
+                case 'month':
+                    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+                    const monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+                    currentDateRange.start = monthStart;
+                    currentDateRange.end = monthEnd;
+                    break;
+            }
+            
+            updateDateRangeDisplay();
+            updateStatsForRange();
+        }
+        
+        // Update date range display
+        function updateDateRangeDisplay() {
+            const startStr = currentDateRange.start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            const endStr = currentDateRange.end.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            document.getElementById('current-range').textContent = `${startStr} - ${endStr}`;
+        }
+        
+        // Update stats for current range
+        function updateStatsForRange() {
+            // In a real application, this would fetch data for the selected range
+            // For demo, we'll just update the display with sample data
+            
+            let totalHours = 0;
+            activityData.timeDistribution.forEach(item => {
+                totalHours += item.hours;
+            });
+            
+            document.getElementById('time-total').textContent = `${totalHours.toFixed(1)}h Total`;
+            
+            // Update timeline count
+            let activityCount = 0;
+            activityData.timeline.forEach(day => {
+                activityCount += day.activities.length;
+            });
+            document.getElementById('timeline-count').textContent = `${activityCount} activities`;
+            
+            // Update usage count
+            document.getElementById('usage-count').textContent = `${activityData.appUsage.length} apps tracked`;
+        }
+        
+        // Render time distribution
+        function renderTimeDistribution() {
+            // Render chart
+            const ctx = document.getElementById('time-chart').getContext('2d');
+            
+            // Destroy existing chart if it exists
+            if (window.timeChart) {
+                window.timeChart.destroy();
+            }
+            
+            window.timeChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: activityData.timeDistribution.map(item => item.category),
+                    datasets: [{
+                        data: activityData.timeDistribution.map(item => item.hours),
+                        backgroundColor: activityData.timeDistribution.map(item => item.color),
+                        borderWidth: 2,
+                        borderColor: 'white'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const item = activityData.timeDistribution[context.dataIndex];
+                                    return `${item.category}: ${item.hours}h (${item.percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Render distribution list
+            const listContainer = document.getElementById('distribution-list');
+            listContainer.innerHTML = '';
+            
+            activityData.timeDistribution.forEach(item => {
+                const listItem = document.createElement('div');
+                listItem.className = 'distribution-item';
+                
+                listItem.innerHTML = `
+                    <div class="item-color" style="background: ${item.color}"></div>
+                    <div class="item-info">
+                        <div class="item-name">${item.category}</div>
+                        <div class="item-details">
+                            <span>${item.hours}h</span>
+                            <span>${item.percentage}%</span>
+                        </div>
+                    </div>
+                `;
+                
+                listItem.addEventListener('click', () => {
+                    showCategoryDetails(item.category);
+                });
+                
+                listContainer.appendChild(listItem);
+            });
+            
+            // Update total time
+            const totalHours = activityData.timeDistribution.reduce((sum, item) => sum + item.hours, 0);
+            document.getElementById('time-total').textContent = `${totalHours.toFixed(1)}h Total`;
+        }
+        
+        // Render timeline
+        function renderTimeline() {
+            const timelineContainer = document.getElementById('timeline-container');
+            timelineContainer.innerHTML = '';
+            
+            activityData.timeline.forEach(dayData => {
+                const dayDate = new Date(dayData.date);
+                const today = new Date();
+                const isToday = dayDate.toDateString() === today.toDateString();
+                
+                const daySection = document.createElement('div');
+                daySection.className = 'timeline-day';
+                
+                let dayTitle = dayDate.toLocaleDateString('en-US', { 
+                    weekday: 'long', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                
+                if (isToday) {
+                    dayTitle += ' (Today)';
+                }
+                
+                daySection.innerHTML = `
+                    <div class="day-header">
+                        <i class="fas fa-calendar-day"></i> ${dayTitle}
+                    </div>
+                    <div class="timeline-items" id="timeline-${dayData.date}">
+                        <!-- Activities will be added below -->
+                    </div>
+                `;
+                
+                const itemsContainer = daySection.querySelector(`#timeline-${dayData.date}`);
+                
+                dayData.activities.forEach(activity => {
+                    const activityItem = document.createElement('div');
+                    activityItem.className = `timeline-item item-${activity.category}`;
+                    activityItem.dataset.id = activity.time;
+                    
+                    // Determine focus icon
+                    let focusIcon = 'fa-meh';
+                    let focusColor = 'var(--warning)';
+                    if (activity.focus >= 85) {
+                        focusIcon = 'fa-smile';
+                        focusColor = 'var(--success)';
+                    } else if (activity.focus <= 60) {
+                        focusIcon = 'fa-frown';
+                        focusColor = 'var(--danger)';
+                    }
+                    
+                    activityItem.innerHTML = `
+                        <div class="timeline-time">${activity.time}</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">${activity.title}</div>
+                            <div class="timeline-details">
+                                <span><i class="fas fa-clock"></i> ${activity.duration}</span>
+                                <span><i class="fas ${focusIcon}" style="color: ${focusColor}"></i> ${activity.focus}% Focus</span>
+                                <span>${activity.details}</span>
+                            </div>
+                        </div>
+                        <div class="timeline-actions">
+                            <button class="action-btn" onclick="viewActivityDetails('${dayData.date}', '${activity.time}')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    `;
+                    
+                    activityItem.addEventListener('click', (e) => {
+                        if (!e.target.closest('.action-btn')) {
+                            viewActivityDetails(dayData.date, activity.time);
+                        }
+                    });
+                    
+                    itemsContainer.appendChild(activityItem);
+                });
+                
+                timelineContainer.appendChild(daySection);
+            });
+            
+            // Update activity count
+            let activityCount = 0;
+            activityData.timeline.forEach(day => {
+                activityCount += day.activities.length;
+            });
+            document.getElementById('timeline-count').textContent = `${activityCount} activities`;
+        }
+        
+        // Render app usage
+        function renderAppUsage() {
+            const usageGrid = document.getElementById('usage-grid');
+            usageGrid.innerHTML = '';
+            
+            activityData.appUsage.forEach(app => {
+                const usageItem = document.createElement('div');
+                usageItem.className = 'usage-item';
+                usageItem.dataset.category = app.category;
+                
+                let progressClass = '';
+                if (app.category === 'productive') progressClass = 'progress-productive';
+                else if (app.category === 'distracting') progressClass = 'progress-distracting';
+                else progressClass = 'progress-study';
+                
+                usageItem.innerHTML = `
+                    <div class="usage-icon" style="background: ${app.color}">
+                        <i class="${app.icon}"></i>
+                    </div>
+                    <div class="usage-info">
+                        <div class="usage-name">${app.name}</div>
+                        <div class="usage-category">
+                            ${app.category.charAt(0).toUpperCase() + app.category.slice(1)}
+                            ${app.category === 'distracting' ? ' ⚠️' : app.category === 'productive' ? ' ✓' : ''}
+                        </div>
+                        <div class="usage-progress">
+                            <div class="progress-bar ${progressClass}" style="width: ${app.percentage}%"></div>
+                        </div>
+                        <div class="usage-stats">
+                            <span>${app.time}</span>
+                            <span>${app.percentage}% of total</span>
+                        </div>
+                    </div>
+                `;
+                
+                usageItem.addEventListener('click', () => {
+                    showAppDetails(app.name);
+                });
+                
+                usageGrid.appendChild(usageItem);
+            });
+        }
+        
+        // Filter app usage by category
+        function filterAppUsage(category) {
+            const usageItems = document.querySelectorAll('.usage-item');
+            
+            usageItems.forEach(item => {
+                if (category === 'all') {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = item.dataset.category === category ? 'flex' : 'none';
+                }
+            });
+        }
+        
+        // Render productivity tips
+        function renderProductivityTips() {
+            const tipsList = document.getElementById('productivity-tips');
+            tipsList.innerHTML = '';
+            
+            activityData.productivityTips.forEach(tip => {
+                const listItem = document.createElement('li');
+                listItem.innerHTML = `
+                    <i class="fas fa-check-circle"></i> ${tip}
+                `;
+                tipsList.appendChild(listItem);
+            });
+        }
+        
+        // Switch view
+        function switchView(view) {
+            const sections = [
+                'time-distribution',
+                'activity-timeline',
+                'usage-section',
+                'productivity-section'
+            ];
+            
+            // In a real application, this would show/hide different sections
+            // For demo, we'll just show an alert
+            if (view === 'apps') {
+                document.querySelector('.usage-section').scrollIntoView({ behavior: 'smooth' });
+            } else if (view === 'detailed') {
+                document.querySelector('.activity-timeline').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        // Show category details
+        function showCategoryDetails(category) {
+            const categoryData = activityData.timeDistribution.find(item => item.category === category);
+            if (!categoryData) return;
+            
+            const modal = document.getElementById('activity-modal');
+            const content = document.getElementById('activity-details-content');
+            
+            content.innerHTML = `
+                <div style="margin-bottom: 25px;">
+                    <h3 style="color: ${categoryData.color}; margin-bottom: 15px;">${categoryData.category}</h3>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px;">
+                        <div style="background: var(--light); padding: 15px; border-radius: 8px;">
+                            <strong>Time Spent:</strong><br>
+                            ${categoryData.hours} hours
+                        </div>
+                        <div style="background: var(--light); padding: 15px; border-radius: 8px;">
+                            <strong>Percentage:</strong><br>
+                            ${categoryData.percentage}% of total time
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <strong>Description:</strong><br>
+                        ${categoryData.description}
+                    </div>
+                    
+                    <div style="background: var(--light); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                        <strong>📊 Statistics:</strong><br>
+                        <div style="margin-top: 10px;">
+                            • Average daily: ${(categoryData.hours / 7).toFixed(1)} hours<br>
+                            • Trend: ${categoryData.percentage > 15 ? 'Above average' : 'Below average'}<br>
+                            • Recommendation: ${getCategoryRecommendation(category)}
+                        </div>
+                    </div>
+                    
+                    ${getCategoryActivities(category)}
+                </div>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+        
+        // Get category recommendation
+        function getCategoryRecommendation(category) {
+            const recommendations = {
+                'Study': 'Consider increasing study time by 15% next week',
+                'Classes': 'Perfect attendance! Keep attending all classes',
+                'Assignments': 'Good assignment focus. Try to submit early',
+                'Exams': 'Increase exam prep as exams approach',
+                'Productive Web': 'Good research habits. Keep using educational sites',
+                'Distracting': 'Try to reduce distracting time by 30% next week'
+            };
+            return recommendations[category] || 'Keep up the good work!';
+        }
+        
+        // Get activities for category
+        function getCategoryActivities(category) {
+            let activities = [];
+            
+            activityData.timeline.forEach(day => {
+                day.activities.forEach(activity => {
+                    if (activity.category === category.toLowerCase()) {
+                        activities.push({
+                            date: day.date,
+                            time: activity.time,
+                            title: activity.title,
+                            duration: activity.duration
+                        });
+                    }
+                });
+            });
+            
+            if (activities.length === 0) {
+                return '<p>No activities found for this category.</p>';
+            }
+            
+            let activitiesHtml = `
+                <div style="margin-top: 20px;">
+                    <strong>Recent Activities:</strong>
+                    <div style="margin-top: 10px; max-height: 200px; overflow-y: auto;">
+            `;
+            
+            activities.slice(0, 5).forEach(activity => {
+                const date = new Date(activity.date);
+                activitiesHtml += `
+                    <div style="padding: 10px; border-bottom: 1px solid var(--light-gray);">
+                        <strong>${date.toLocaleDateString()}</strong> ${activity.time}<br>
+                        ${activity.title} (${activity.duration})
+                    </div>
+                `;
+            });
+            
+            activitiesHtml += `</div></div>`;
+            return activitiesHtml;
+        }
+        
+        // View activity details
+        function viewActivityDetails(date, time) {
+            const dayData = activityData.timeline.find(day => day.date === date);
+            if (!dayData) return;
+            
+            const activity = dayData.activities.find(a => a.time === time);
+            if (!activity) return;
+            
+            const modal = document.getElementById('activity-modal');
+            const content = document.getElementById('activity-details-content');
+            
+            const activityDate = new Date(date);
+            
+            content.innerHTML = `
+                <div style="margin-bottom: 25px;">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">${activity.title}</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                        <div style="background: var(--light); padding: 15px; border-radius: 8px;">
+                            <strong>Date & Time:</strong><br>
+                            ${activityDate.toLocaleDateString()} at ${activity.time}
+                        </div>
+                        <div style="background: var(--light); padding: 15px; border-radius: 8px;">
+                            <strong>Duration:</strong><br>
+                            ${activity.duration}
+                        </div>
+                        <div style="background: var(--light); padding: 15px; border-radius: 8px;">
+                            <strong>Focus Score:</strong><br>
+                            ${activity.focus}%
+                        </div>
+                        <div style="background: var(--light); padding: 15px; border-radius: 8px;">
+                            <strong>Category:</strong><br>
+                            ${activity.category.charAt(0).toUpperCase() + activity.category.slice(1)}
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <strong>Details:</strong><br>
+                        ${activity.details}
+                    </div>
+                    
+                    <div style="background: var(--light); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                        <strong>📈 Focus Analysis:</strong><br>
+                        <div style="margin-top: 10px;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                <div style="flex: 1; height: 10px; background: var(--light-gray); border-radius: 5px; overflow: hidden;">
+                                    <div style="width: ${activity.focus}%; height: 100%; background: var(--success);"></div>
+                                </div>
+                                <span>${activity.focus}%</span>
+                            </div>
+                            <div>
+                                ${activity.focus >= 85 ? 'Excellent focus! You were highly productive.' :
+                                  activity.focus >= 70 ? 'Good focus. Room for minor improvements.' :
+                                  'Lower focus. Consider removing distractions next time.'}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <strong>🎯 Recommendations:</strong><br>
+                        ${getActivityRecommendations(activity)}
+                    </div>
+                    
+                    <div style="display: flex; gap: 15px; margin-top: 25px;">
+                        <button class="action-btn" style="padding: 10px 20px;" onclick="logSimilarActivity()">
+                            <i class="fas fa-plus"></i> Log Similar Activity
+                        </button>
+                        <button class="action-btn" style="padding: 10px 20px; background: var(--primary); color: white;" onclick="closeModal()">
+                            <i class="fas fa-times"></i> Close
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+        
+        // Get activity recommendations
+        function getActivityRecommendations(activity) {
+            let recommendations = [];
+            
+            if (activity.focus < 70) {
+                recommendations.push("Try using the Pomodoro technique (25 min work, 5 min break)");
+                recommendations.push("Close all unnecessary apps and browser tabs");
+                recommendations.push("Use website blockers during focused work sessions");
+            }
+            
+            if (activity.category === 'distracting') {
+                recommendations.push("Set time limits for social media apps");
+                recommendations.push("Use app timers to track usage");
+                recommendations.push("Schedule specific break times for entertainment");
+            }
+            
+            if (activity.duration > 90) {
+                recommendations.push("Break long sessions into smaller chunks");
+                recommendations.push("Take short breaks every 45-60 minutes");
+            }
+            
+            if (recommendations.length === 0) {
+                recommendations.push("Great job! Keep up the productive work.");
+            }
+            
+            return recommendations.map(rec => `• ${rec}`).join('<br>');
+        }
+        
+        // Show app details
+        function showAppDetails(appName) {
+            const app = activityData.appUsage.find(a => a.name === appName);
+            if (!app) return;
+            
+            const modal = document.getElementById('activity-modal');
+            const content = document.getElementById('activity-details-content');
+            
+            content.innerHTML = `
+                <div style="margin-bottom: 25px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <div class="usage-icon" style="background: ${app.color}; width: 60px; height: 60px; font-size: 2rem;">
+                            <i class="${app.icon}"></i>
+                        </div>
+                        <div>
+                            <h3 style="margin: 0; color: var(--dark);">${app.name}</h3>
+                            <div style="color: var(--gray);">${app.category.charAt(0).toUpperCase() + app.category.slice(1)}</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px;">
+                        <div style="background: var(--light); padding: 15px; border-radius: 8px;">
+                            <strong>Time Spent:</strong><br>
+                            ${app.time}
+                        </div>
+                        <div style="background: var(--light); padding: 15px; border-radius: 8px;">
+                            <strong>Usage Percentage:</strong><br>
+                            ${app.percentage}% of total
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <strong>Usage Pattern:</strong><br>
+                        <div style="margin-top: 10px;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                <div style="flex: 1; height: 10px; background: var(--light-gray); border-radius: 5px; overflow: hidden;">
+                                    <div style="width: ${app.percentage}%; height: 100%; background: ${app.color};"></div>
+                                </div>
+                                <span>${app.percentage}%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: var(--light); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                        <strong>📱 App Impact:</strong><br>
+                        <div style="margin-top: 10px;">
+                            ${app.category === 'productive' ? 
+                              '✓ This app contributes positively to your studies' :
+                              app.category === 'distracting' ?
+                              '⚠️ This app may be distracting from your studies' :
+                              'This app has neutral impact on your productivity'}
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <strong>🎯 Recommendations:</strong><br>
+                        ${getAppRecommendations(app)}
+                    </div>
+                    
+                    <div style="display: flex; gap: 15px; margin-top: 25px;">
+                        ${app.category === 'distracting' ? `
+                            <button class="action-btn" style="padding: 10px 20px; background: var(--danger); color: white;" onclick="setAppLimit('${app.name}')">
+                                <i class="fas fa-hourglass-half"></i> Set Time Limit
+                            </button>
+                        ` : ''}
+                        <button class="action-btn" style="padding: 10px 20px; background: var(--primary); color: white;" onclick="closeModal()">
+                            <i class="fas fa-times"></i> Close
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+        
+        // Get app recommendations
+        function getAppRecommendations(app) {
+            if (app.category === 'productive') {
+                return "• Continue using this app for studies<br>• Explore advanced features for better learning<br>• Share useful resources with classmates";
+            } else if (app.category === 'distracting') {
+                return "• Set daily time limits for this app<br>• Use during scheduled break times only<br>• Enable focus mode during study sessions";
+            } else {
+                return "• Monitor usage to ensure it doesn't become distracting<br>• Use during appropriate times<br>• Balance with study activities";
+            }
+        }
+        
+        // Set app time limit
+        function setAppLimit(appName) {
+            const limit = prompt(`Set daily time limit for ${appName} (in minutes):`, "30");
+            if (limit && !isNaN(limit)) {
+                alert(`Time limit of ${limit} minutes set for ${appName}\n\nYou'll be notified when approaching the limit.`);
+            }
+        }
+        
+        // Log similar activity
+        function logSimilarActivity() {
+            alert('This would open an activity logging form in a real application.\n\nYou can manually log study sessions or activities.');
+        }
+        
+        // Set custom date range
+        function setCustomDate() {
+            alert('Custom date range selector would open here.\n\nYou can select specific start and end dates for activity analysis.');
+        }
+        
+        // Export report
+        function exportReport() {
+            alert('Exporting activity report...\n\nThis would generate a PDF report with:\n• Time distribution charts\n• Activity timeline\n• App usage statistics\n• Productivity analysis\n• Recommendations');
+        }
+        
+        // Close modal
+        function closeModal() {
+            document.getElementById('activity-modal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('activity-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
